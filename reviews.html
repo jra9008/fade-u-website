@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews &amp; Location · Fade U Barbershop</title>
+<meta name="description" content="Reviews, directions and hours for Fade U Barbershop, 633 S Woodland Blvd, DeLand, FL 32720.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="reviews">
+<header id="site-header"></header>
+
+<main>
+  <div class="narrow pane">
+    <h1 class="hd h-page" style="margin-bottom:8px">Reviews &amp; location</h1>
+    <div style="font-size:15px;color:var(--ink-muted);margin-bottom:18px">
+      <span class="stars" aria-hidden="true" style="font-size:18px">★★★★★</span><br>
+      [GOOGLE RATING] · [REVIEW COUNT] reviews
+    </div>
+    <a class="btn btn-navy" id="review-btn" href="#" target="_blank" rel="noopener">Leave a Google review</a>
+
+    <!-- Paste real Google reviews into these cards -->
+    <div class="grid grid-reviews" style="margin-top:28px">
+      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
+      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
+      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
+    </div>
+
+    <iframe class="map" id="map" title="Map to Fade U Barbershop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <p class="body" id="addr" style="margin:14px 0 0;font-weight:600"></p>
+    <table class="hours" id="hours"></table>
+
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn btn-red" id="dir-btn" href="#" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-ghost" id="call-btn" href="#">Call the shop</a>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    const { shop, util } = window.FADEU;
+    const full = shop.address + ", " + shop.city;
+    document.getElementById("review-btn").href = shop.googleReviewUrl;
+    document.getElementById("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(full) + "&z=16&output=embed";
+    document.getElementById("addr").textContent = full;
+    document.getElementById("dir-btn").href = util.mapsUrl;
+    document.getElementById("call-btn").href = util.tel;
+    document.getElementById("hours").innerHTML = shop.hours
+      .map((h) => `<tr><td>${util.esc(h[0])}</td><td>${util.esc(h[1])}</td></tr>`).join("");
+  })();
+</script>
+</body>
+</html>

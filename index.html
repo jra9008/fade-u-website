@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade U Barbershop · DeLand, FL</title>
+<meta name="description" content="Fade U Barbershop in DeLand, FL. Pick your barber, book direct, walk out sharp. 633 S Woodland Blvd · (386) 956-1774.">
+<meta property="og:title" content="Fade U Barbershop · DeLand, FL">
+<meta property="og:description" content="Pick your barber. Book direct. Walk out sharp.">
+<meta property="og:image" content="assets/img/logo.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<main>
+  <div class="wrap pane">
+    <h1 class="hd h-page">Pick your barber</h1>
+    <p class="lede" id="barber-count">Tap a profile to see their work and book</p>
+    <div class="grid grid-barbers" id="barber-grid"></div>
+
+    <div class="callout">
+      <h2 class="hd" style="font-size:34px;margin:0 0 8px">Not sure who to pick?</h2>
+      <p>We'll ping the whole team. First barber open claims you.</p>
+      <span id="next-btn"></span>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    const { barbers, util } = window.FADEU;
+    document.getElementById("barber-count").textContent = barbers.length + " barbers · tap a profile to see their work and book";
+    document.getElementById("barber-grid").innerHTML = barbers.map((b) => `
+      <article class="card barber-card">
+        <a href="barber.html?id=${util.esc(b.id)}" aria-label="${util.esc(b.name)} profile">${util.photoHTML(b, "photo")}</a>
+        <div class="meta">
+          <h2 class="hd name" style="margin:0">${util.esc(b.name)}</h2>
+          <div class="eyebrow">${util.esc(b.title)}</div>
+          <a class="btn btn-navy" href="barber.html?id=${util.esc(b.id)}">View profile</a>
+        </div>
+      </article>`).join("");
+    document.getElementById("next-btn").outerHTML = util.nextAvailableButton("btn-red");
+  })();
+</script>
+</body>
+</html>

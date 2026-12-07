@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Fade U Barbershop</title>
+<meta name="description" content="Fresh cuts from Fade U Barbershop in DeLand, FL.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gallery">
+<header id="site-header"></header>
+
+<main>
+  <div class="wrap pane">
+    <h1 class="hd h-page">Fresh out the chair</h1>
+    <p class="lede" style="margin-bottom:24px">Cuts from the shop</p>
+
+    <!--
+      To add photos: put the image in assets/img/cuts/ and replace a
+      placeholder tile with:
+      <div class="tile card"><img src="assets/img/cuts/your-photo.jpg" alt="Skin fade" loading="lazy"></div>
+    -->
+    <div class="grid grid-gallery">
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+      <div class="tile ph card">[CUT PHOTO]</div>
+    </div>
+
+    <div class="callout">
+      <h2 class="hd" style="font-size:34px;margin:0 0 8px">Share your cut</h2>
+      <p>Tag us on Instagram and your fresh cut could end up on this page.</p>
+      <a class="btn btn-red" id="ig-btn" href="#" target="_blank" rel="noopener">Tag @fadeu_</a>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    const ig = window.FADEU.shop.instagram;
+    const a = document.getElementById("ig-btn");
+    a.href = "https://instagram.com/" + ig;
+    a.textContent = "Tag @" + ig;
+  })();
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body data-page="gallery">
 <header id="site-header"></header>
@@ -19,22 +19,9 @@
     <h1 class="hd h-page">Fresh out the chair</h1>
     <p class="lede" style="margin-bottom:24px">Cuts from the shop</p>
 
-    <!--
-      To add photos: put the image in assets/img/cuts/ and replace a
-      placeholder tile with:
-      <div class="tile card"><img src="assets/img/cuts/your-photo.jpg" alt="Skin fade" loading="lazy"></div>
-    -->
-    <div class="grid grid-gallery">
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-      <div class="tile ph card">[CUT PHOTO]</div>
-    </div>
+    <!-- Photos come from each barber's "cuts" list in assets/js/config.js -->
+    <div class="btn-row" id="filters" style="gap:8px;margin-bottom:20px"></div>
+    <div class="grid grid-gallery" id="gallery"></div>
 
     <div class="callout">
       <h2 class="hd" style="font-size:34px;margin:0 0 8px">Share your cut</h2>
@@ -54,6 +41,27 @@
     const a = document.getElementById("ig-btn");
     a.href = "https://instagram.com/" + ig;
     a.textContent = "Tag @" + ig;
+
+    const { barbers, util } = window.FADEU;
+    const withCuts = barbers.filter((b) => b.cuts && b.cuts.length);
+    const all = withCuts.flatMap((b) => b.cuts.map((c) => ({ c, b })));
+    const grid = document.getElementById("gallery");
+    const filters = document.getElementById("filters");
+
+    function show(id) {
+      const list = id === "all" ? all : all.filter((x) => x.b.id === id);
+      grid.innerHTML = list.length
+        ? list.map((x) => util.cutHTML(x.c, x.b.name)).join("")
+        : Array.from({ length: 6 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
+      filters.querySelectorAll("button").forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.f === id));
+    }
+
+    if (withCuts.length > 1) {
+      filters.innerHTML = [["all", "All"]].concat(withCuts.map((b) => [b.id, b.name]))
+        .map(([id, label]) => `<button type="button" class="btn tab" data-f="${util.esc(id)}">${util.esc(label)}</button>`).join("");
+      filters.addEventListener("click", (e) => { const t = e.target.closest("[data-f]"); if (t) show(t.dataset.f); });
+    }
+    show("all");
   })();
 </script>
 </body>

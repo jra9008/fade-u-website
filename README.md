@@ -34,5 +34,5 @@ Pages load the scripts in `assets/js/` with a timestamp, so edits to
 `config.js` (bios, hours, barbers) show up on the next visit. Only
 `style.css` is versioned (`?v=N`): after changing it, bump N in every HTML file:
 ```
-sed -i 's/style.css?v=2"/style.css?v=3"/g' *.html
+sed -i 's/style.css?v=3"/style.css?v=3"/g' *.html
 ```

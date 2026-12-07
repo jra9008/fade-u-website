@@ -16,7 +16,9 @@
   const ig = b.instagram
     ? `<p style="margin:14px 0 0"><a href="https://instagram.com/${util.esc(b.instagram)}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">@${util.esc(b.instagram)} on Instagram</a></p>`
     : "";
-  const cuts = Array.from({ length: 6 }, () => `<div class="tile ph">[CUT PHOTO]</div>`).join("");
+  const cuts = (b.cuts && b.cuts.length)
+    ? b.cuts.map((c) => util.cutHTML(c)).join("")
+    : Array.from({ length: 5 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
   const reviews = Array.from({ length: 2 }, () => `
     <div class="review">
       <div class="stars" aria-hidden="true">★★★★★</div>

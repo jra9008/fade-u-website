@@ -46,6 +46,15 @@ window.FADEU = {
         "At Fade U, we believe a great barbershop experience goes beyond just a haircut. Our goal is to provide premium services in a clean, comfortable, and family-friendly environment where every client feels welcomed and valued.",
         "Whether you’re a first-time visitor or a returning client, our priority is to make sure you feel at home and leave looking and feeling your best. We appreciate the opportunity to earn your trust and look forward to welcoming you to Fade U Barbershop!"
       ],
+      // Showcase cuts (up to 5). pos = which part of the photo stays in the
+      // frame: "left-right% top-bottom%". These also fill the Gallery page.
+      cuts: [
+        { src: "assets/img/cuts/bryan-1.jpg", alt: "Curly top with a taper fade and beard line-up", pos: "45% 62%" },
+        { src: "assets/img/cuts/bryan-2.jpg", alt: "Kids' short cut with a sharp line-up", pos: "45% 60%" },
+        { src: "assets/img/cuts/bryan-3.jpg", alt: "Slicked-back cut with a skin fade and full beard", pos: "45% 62%" },
+        { src: "assets/img/cuts/bryan-4.jpg", alt: "Curly top with a low taper and line-up", pos: "45% 64%" },
+        { src: "assets/img/cuts/bryan-5.jpg", alt: "Waves with a low taper and line-up", pos: "50% 55%" }
+      ],
       bookingUrl: "",
       instagram: ""
     },

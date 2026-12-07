@@ -17,6 +17,13 @@
       if (!b.photo) return `<div class="${cls} ph">[BARBER PHOTO]</div>`;
       return `<div class="${cls}" style="background:${b.photoBg || "#E4E0D5"}"><img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy" style="object-fit:${b.photoFit || "cover"};object-position:${b.photoPos || "50% 50%"}"></div>`;
     },
+    // A cut photo tile; tapping it opens the full photo.
+    cutHTML(c, caption) {
+      return `<button type="button" class="tile tile-tall card zoom" data-zoom="${esc(c.src)}" data-alt="${esc(c.alt || "")}" aria-label="View larger: ${esc(c.alt || "haircut")}">
+        <img src="${esc(c.src)}" alt="${esc(c.alt || "")}" loading="lazy" style="object-position:${esc(c.pos || "50% 50%")}">
+        ${caption ? `<span class="tile-cap">${esc(caption)}</span>` : ""}
+      </button>`;
+    },
     // Book button for a barber: their own booking link, or the popup preset to them.
     bookButton(b, cls) {
       const label = "Book with " + esc(b.first);
@@ -75,6 +82,28 @@
       <a href="${igUrl}" target="_blank" rel="noopener">@${esc(shop.instagram)}</a><br>
       ${esc(hoursLine)}<br>© ${new Date().getFullYear()} ${esc(shop.name)}`;
   }
+
+  /* ---------- Photo viewer ---------- */
+  const viewer = document.createElement("div");
+  viewer.className = "modal viewer";
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-modal", "true");
+  viewer.setAttribute("aria-label", "Photo");
+  viewer.innerHTML = `<img alt=""><button class="btn btn-white viewer-close" type="button" data-close-viewer aria-label="Close photo">✕</button>`;
+  document.body.appendChild(viewer);
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom]");
+    if (z) {
+      const img = viewer.querySelector("img");
+      img.src = z.dataset.zoom; img.alt = z.dataset.alt || "";
+      viewer.classList.add("open"); viewer.querySelector("button").focus();
+      return;
+    }
+    if (viewer.classList.contains("open") && (e.target === viewer || e.target.closest("[data-close-viewer]") || e.target.tagName === "IMG")) {
+      viewer.classList.remove("open");
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") viewer.classList.remove("open"); });
 
   /* ---------- Booking popup ----------
      No booking system is connected yet, so this builds a text message

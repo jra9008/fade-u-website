@@ -91,8 +91,15 @@ window.FADEU = {
       photoFit: "cover",
       photoBg: "#111",
       bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      cuts: [
+        { src: "assets/img/cuts/scifi-1.jpg", alt: "Fresh two-strand twists", pos: "50% 45%" },
+        { src: "assets/img/cuts/scifi-2.jpg", alt: "High skin fade with a sharp line-up and beard edge-up", pos: "50% 35%" },
+        { src: "assets/img/cuts/scifi-3.jpg", alt: "Kids' cut with a custom freestyle hair design", pos: "50% 50%" },
+        { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade with a textured top", pos: "50% 40%" },
+        { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" }
+      ],
       bookingUrl: "",
-      instagram: ""
+      instagram: "sci_fictional"
     }
   ]
 };

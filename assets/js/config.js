@@ -99,7 +99,7 @@ window.FADEU = {
         { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade", pos: "50% 40%" },
         { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" }
       ],
-      bookingUrl: "",
+      bookingUrl: "https://booksy.com/en-us/dl/show-business/1422781",
       instagram: "sci_fictional"
     }
   ]

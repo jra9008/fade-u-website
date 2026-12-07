@@ -19,7 +19,7 @@
     <h1 class="hd h-page" style="margin-bottom:20px">About Fade U</h1>
     <p class="body" style="margin:0 0 16px">At Fade U, we believe a great barbershop experience goes beyond just a haircut. Our goal is to provide premium services in a clean, comfortable, and family-friendly environment where every client feels welcomed and valued.</p>
     <p class="body" style="margin:0 0 18px">Fade U is owned by Bryan, a barber with over five years in the industry and a true passion for the craft.</p>
-    <a class="btn btn-red" href="barber.html?id=bryan" style="margin-bottom:36px">Meet the owner →</a>
+    <a class="btn btn-red" href="profile.html?id=bryan" style="margin-bottom:36px">Meet the owner →</a>
 
     <h2 class="hd" style="font-size:30px;margin:0 0 14px">Our barbers</h2>
     <div class="btn-row" id="barber-links"></div>
@@ -31,13 +31,13 @@
 
 <footer id="site-footer"></footer>
 
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/site.js?v=2"></script>
+<!-- Loads site scripts fresh on every visit so updates show up right away -->
+<script>(function(){var t=Date.now();["config", "site"].forEach(function(n){document.write('<script src="assets/js/'+n+'.js?t='+t+'"><\/script>')})})();</script>
 <script>
   (function () {
     const { barbers, shop, util } = window.FADEU;
     document.getElementById("barber-links").innerHTML = barbers
-      .map((b) => `<a class="btn btn-ghost" href="barber.html?id=${util.esc(b.id)}">${util.esc(b.name)} →</a>`).join("");
+      .map((b) => `<a class="btn btn-ghost" href="profile.html?id=${util.esc(b.id)}">${util.esc(b.name)} →</a>`).join("");
     document.getElementById("hours").innerHTML = shop.hours
       .map((h) => `<tr><td>${util.esc(h[0])}</td><td>${util.esc(h[1])}</td></tr>`).join("");
   })();

@@ -46,8 +46,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/site.js?v=2"></script>
+<!-- Loads site scripts fresh on every visit so updates show up right away -->
+<script>(function(){var t=Date.now();["config", "site"].forEach(function(n){document.write('<script src="assets/js/'+n+'.js?t='+t+'"><\/script>')})})();</script>
 <script>
   (function () {
     const ig = window.FADEU.shop.instagram;

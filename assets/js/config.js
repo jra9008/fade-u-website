@@ -23,7 +23,7 @@ window.FADEU = {
   },
 
   /* ---- Barbers ----
-     id:         used in the profile link (barber.html?id=bryan)
+     id:         used in the profile link (profile.html?id=bryan)
      bookingUrl: the barber's own booking link. Leave "" and the button
                  texts the shop asking for that barber.
      instagram:  handle without @, or "" to hide

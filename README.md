@@ -7,7 +7,7 @@ Plain HTML/CSS/JS. No build step, no framework. Works on any static host
 | File | What it is |
 |---|---|
 | `index.html` | Home: hero, barber cards, "book next available" |
-| `barber.html?id=bryan` | Barber profile (one page serves every barber) |
+| `profile.html?id=bryan` | Barber profile (one page serves every barber). `barber.html` redirects here for old links. |
 | `about.html` | Shop story, barber links, hours |
 | `gallery.html` | Cut photos + Instagram call-out |
 | `reviews.html` | Reviews, Google review link, live map, directions |
@@ -29,9 +29,10 @@ python3 -m http.server 8000
 ```
 then open http://localhost:8000
 
-## Cache busting
-Pages load `config.js`, `site.js` and `style.css` with `?v=N`. After changing
-any of those files, bump N in all five HTML files so browsers fetch the new copy:
+## Caching
+Pages load the scripts in `assets/js/` with a timestamp, so edits to
+`config.js` (bios, hours, barbers) show up on the next visit. Only
+`style.css` is versioned (`?v=N`): after changing it, bump N in every HTML file:
 ```
-sed -i 's/?v=2"/?v=3"/g' *.html
+sed -i 's/style.css?v=2"/style.css?v=3"/g' *.html
 ```

@@ -54,7 +54,10 @@
       <div class="eyebrow" style="font-size:13px;margin-bottom:18px">${util.esc(b.title)}</div>
       ${util.bookButton(b, "btn-red")}
       ${ig}
-      <p class="body" style="margin:28px auto 0;max-width:560px">${util.esc(b.bio)}</p>
+      <div style="margin:28px auto 0;max-width:560px">
+        ${b.bioHeading ? `<h2 class="hd" style="font-size:30px;margin:0 0 14px">${util.esc(b.bioHeading)}</h2>` : ""}
+        ${[].concat(b.bio).map((p) => `<p class="body" style="margin:0 0 16px">${util.esc(p)}</p>`).join("")}
+      </div>
 
       <h2 class="hd h-sub">Recent cuts</h2>
       <div class="grid grid-cuts">${cuts}</div>

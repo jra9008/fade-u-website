@@ -46,14 +46,15 @@ window.FADEU = {
         "At Fade U, we believe a great barbershop experience goes beyond just a haircut. Our goal is to provide premium services in a clean, comfortable, and family-friendly environment where every client feels welcomed and valued.",
         "Whether you’re a first-time visitor or a returning client, our priority is to make sure you feel at home and leave looking and feeling your best. We appreciate the opportunity to earn your trust and look forward to welcoming you to Fade U Barbershop!"
       ],
-      // Showcase cuts (up to 5). pos = which part of the photo stays in the
+      // Showcase cuts (up to 5). Describe only the cut itself (fade, taper,
+      // line-up, design) — not styles like twists or braids. pos = which part of the photo stays in the
       // frame: "left-right% top-bottom%". These also fill the Gallery page.
       cuts: [
-        { src: "assets/img/cuts/bryan-1.jpg", alt: "Curly top with a taper fade and beard line-up", pos: "45% 62%" },
+        { src: "assets/img/cuts/bryan-1.jpg", alt: "Taper fade with a line-up and beard edge-up", pos: "45% 62%" },
         { src: "assets/img/cuts/bryan-2.jpg", alt: "Kids' short cut with a sharp line-up", pos: "45% 60%" },
-        { src: "assets/img/cuts/bryan-3.jpg", alt: "Slicked-back cut with a skin fade and full beard", pos: "45% 62%" },
-        { src: "assets/img/cuts/bryan-4.jpg", alt: "Curly top with a low taper and line-up", pos: "45% 64%" },
-        { src: "assets/img/cuts/bryan-5.jpg", alt: "Waves with a low taper and line-up", pos: "50% 55%" }
+        { src: "assets/img/cuts/bryan-3.jpg", alt: "Skin fade with a beard line-up", pos: "45% 62%" },
+        { src: "assets/img/cuts/bryan-4.jpg", alt: "Low taper with a line-up", pos: "45% 64%" },
+        { src: "assets/img/cuts/bryan-5.jpg", alt: "Low taper with a crisp line-up", pos: "50% 55%" }
       ],
       bookingUrl: "",
       instagram: ""
@@ -92,10 +93,10 @@ window.FADEU = {
       photoBg: "#111",
       bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
       cuts: [
-        { src: "assets/img/cuts/scifi-1.jpg", alt: "Fresh two-strand twists", pos: "50% 45%" },
+        { src: "assets/img/cuts/scifi-1.jpg", alt: "Fresh cut by Sci Fi", pos: "50% 45%" },
         { src: "assets/img/cuts/scifi-2.jpg", alt: "High skin fade with a sharp line-up and beard edge-up", pos: "50% 35%" },
         { src: "assets/img/cuts/scifi-3.jpg", alt: "Kids' cut with a custom freestyle hair design", pos: "50% 50%" },
-        { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade with a textured top", pos: "50% 40%" },
+        { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade", pos: "50% 40%" },
         { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" }
       ],
       bookingUrl: "",

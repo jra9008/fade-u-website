@@ -28,3 +28,10 @@ paste its link into `shopBookingUrl` or a barber's `bookingUrl` in `config.js`.
 python3 -m http.server 8000
 ```
 then open http://localhost:8000
+
+## Cache busting
+Pages load `config.js`, `site.js` and `style.css` with `?v=N`. After changing
+any of those files, bump N in all five HTML files so browsers fetch the new copy:
+```
+sed -i 's/?v=2"/?v=3"/g' *.html
+```

@@ -56,7 +56,7 @@ window.FADEU = {
         { src: "assets/img/cuts/bryan-4.jpg", alt: "Low taper with a line-up", pos: "45% 64%" },
         { src: "assets/img/cuts/bryan-5.jpg", alt: "Low taper with a crisp line-up", pos: "50% 55%" }
       ],
-      bookingUrl: "",
+      bookingUrl: "https://booksy.com/en-us/dl/show-business/1054515",
       instagram: ""
     },
     {

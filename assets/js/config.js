@@ -91,7 +91,11 @@ window.FADEU = {
       photoPos: "50% 38%",
       photoFit: "cover",
       photoBg: "#111",
-      bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      bioHeading: "About Sci-Fi 🧑🏼‍🚀💈",
+      bio: [
+        "12 years in business with over 400 five-star reviews on three platforms including Google, Yelp & Facebook! I have serviced over 7,000 clients & 25 celebrities!",
+        "PA's Top Rated - Multi Award Winning Celebrity Barber Sci-Fi 🧑🏼‍🚀💈 I am from Another Planet & I come in peace ✌🏽 to provide you with confidence past the galaxy's edge! 🌌"
+      ],
       cuts: [
         { src: "assets/img/cuts/scifi-1.jpg", alt: "Fresh cut by Sci Fi", pos: "50% 45%" },
         { src: "assets/img/cuts/scifi-2.jpg", alt: "High skin fade with a sharp line-up and beard edge-up", pos: "50% 35%" },

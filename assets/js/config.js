@@ -55,7 +55,8 @@ window.FADEU = {
         { src: "assets/img/cuts/bryan-2.jpg", alt: "Kids' short cut with a sharp line-up", pos: "45% 60%" },
         { src: "assets/img/cuts/bryan-3.jpg", alt: "Skin fade with a beard line-up", pos: "45% 62%" },
         { src: "assets/img/cuts/bryan-4.jpg", alt: "Low taper with a line-up", pos: "45% 64%" },
-        { src: "assets/img/cuts/bryan-5.jpg", alt: "Low taper with a crisp line-up", pos: "50% 55%" }
+        { src: "assets/img/cuts/bryan-5.jpg", alt: "Low taper with a crisp line-up", pos: "50% 55%" },
+        { src: "assets/img/cuts/bryan-6.jpg", alt: "Low taper with a line-up and beard shape-up", pos: "45% 75%" }
       ],
       bookingUrl: "https://booksy.com/en-us/dl/show-business/1054515",
       instagram: ""

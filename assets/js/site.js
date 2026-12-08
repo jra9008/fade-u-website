@@ -172,10 +172,68 @@
       </div>
       <p class="fine">Sending opens a text to the shop with your request filled in. Just hit send.</p>
       <p style="margin:10px 0 0;font-size:13px">Rather talk? <a href="${tel}" style="text-decoration:underline">Call ${esc(shop.phoneDisplay)}</a></p>
-    </form>`;
+    </form>
+    <div class="modal-box" id="book-done" hidden>
+      <h3 class="hd">Finish on your phone</h3>
+      <p>Scan this with your phone's camera. It opens a text to the shop with your request already filled in. Just hit send.</p>
+      <div class="qr" id="book-qr" aria-label="QR code that opens a text to the shop"></div>
+      <p class="fine" style="margin:0 0 6px">Or text this to <a href="${tel}" style="font-weight:600;text-decoration:underline">${esc(shop.phoneDisplay)}</a>:</p>
+      <pre class="req-text" id="book-text"></pre>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-navy" type="button" id="book-copy">Copy request</button>
+        <a class="btn btn-ghost" id="book-sms" href="#">Open Messages</a>
+      </div>
+      <button class="btn btn-cream" type="button" data-close style="margin-top:12px">Done</button>
+    </div>`;
   document.body.appendChild(modal);
   const form = modal.querySelector("form");
   const errEl = modal.querySelector("#book-error");
+  const done = modal.querySelector("#book-done");
+
+  // Phones and tablets text straight away; computers get the QR screen.
+  const isPhone = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); // iPadOS reports as Mac
+
+  // Load the QR library only when a computer user needs it.
+  let qrLoading = null;
+  function loadQR() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrLoading) qrLoading = new Promise((res, rej) => {
+      const sc = document.createElement("script");
+      sc.src = "assets/js/vendor/qrcode.js"; sc.onload = res; sc.onerror = rej;
+      document.head.appendChild(sc);
+    });
+    return qrLoading;
+  }
+
+  function showFinishOnPhone(smsUrl, body) {
+    form.hidden = true;
+    done.hidden = false;
+    done.querySelector("#book-text").textContent = body;
+    done.querySelector("#book-sms").href = smsUrl;
+    const box = done.querySelector("#book-qr");
+    box.innerHTML = "";
+    loadQR().then(() => {
+      window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
+      const q = window.qrcode(0, "M"); q.addData(smsUrl); q.make();
+      box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    }).catch(() => { box.textContent = "Couldn't load the QR code. Use Copy request instead."; });
+    done.querySelector("#book-copy").focus();
+  }
+
+  modal.addEventListener("click", (e) => {
+    const c = e.target.closest("#book-copy");
+    if (!c) return;
+    const text = done.querySelector("#book-text").textContent;
+    const ok = () => { c.textContent = "Copied ✓"; setTimeout(() => (c.textContent = "Copy request"), 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => selectText());
+    else selectText();
+    function selectText() {
+      const r = document.createRange(); r.selectNodeContents(done.querySelector("#book-text"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      c.textContent = "Press Ctrl+C / ⌘C";
+    }
+  });
   let lastFocus = null;
   let preferred = null; // barber the client came from, if any
 
@@ -205,6 +263,8 @@
       ? `Pick a time and we'll text the shop to request ${preferred.first}. You'll get a text back to confirm.`
       : "Pick a time and we'll text the shop. The first barber open claims your spot and texts you back to confirm.";
     errEl.hidden = true;
+    form.hidden = false;
+    done.hidden = true;
     fillDays();
     modal.classList.add("open");
     form.first.focus();
@@ -243,7 +303,12 @@
       `Barber: ${preferred ? window.FADEU.util.fullName(preferred) : "Next available"}`,
       "(sent from the Fade U website)"
     ].join("\n");
-    window.location.href = "sms:" + shop.phone + "?&body=" + encodeURIComponent(body);
-    closeModal();
+    const smsUrl = "sms:" + shop.phone + "?&body=" + encodeURIComponent(body);
+    if (isPhone()) {
+      window.location.href = smsUrl;
+      closeModal();
+    } else {
+      showFinishOnPhone(smsUrl, body);
+    }
   });
 })();

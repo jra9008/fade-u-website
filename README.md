@@ -26,6 +26,10 @@ Plain HTML/CSS/JS. No build step, no framework. Works on any static host
   (`openHours`, `slotMinutes`, `bookDaysAhead` in `config.js`). Sending opens the
   client's Messages app with the request filled in, addressed to the shop phone;
   the client taps send and whoever has the shop phone texts back to confirm.
+- On a computer, the form shows a "Finish on your phone" screen instead: a QR
+  code that opens the same text on the client's phone, plus Copy request and
+  Open Messages buttons. The QR code is made in the browser by
+  `assets/js/vendor/qrcode.js` (qrcode-generator by Kazuhiko Arase, MIT license).
 
 ## Preview locally
 ```

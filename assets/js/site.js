@@ -283,7 +283,7 @@
         ${cells}
       </div>`;
     const picked = modal.querySelector("#cal-picked");
-    picked.textContent = form.day.value ? fmtDay(selectedDate()) + (form.day.value === todayKey ? " (today)" : "") : "No open days in the next two weeks. Please call the shop.";
+    picked.textContent = form.day.value ? fmtDay(selectedDate()) + (form.day.value === todayKey ? " (today)" : "") : `No open days in the next ${shop.bookDaysAhead || 14} days. Please call the shop.`;
   }
   cal.addEventListener("click", (e) => {
     const day = e.target.closest("[data-day]");

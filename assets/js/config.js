@@ -24,7 +24,7 @@ window.FADEU = {
       4: ["09:00", "18:00"], 5: ["09:00", "18:00"], 6: ["09:00", "18:00"]
     },
     slotMinutes: 30,     // time between appointment slots
-    bookDaysAhead: 14,   // how many days ahead clients can request
+    bookDaysAhead: 30,   // how many days ahead clients can request
     instagram: "fadeu_",
     googleReviewUrl: "https://share.google/MRQwmxYEy8AevYKkl",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).

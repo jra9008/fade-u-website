@@ -26,7 +26,7 @@ window.FADEU = {
     slotMinutes: 30,     // time between appointment slots
     bookDaysAhead: 30,   // how many days ahead clients can request
     instagram: "fadeu_",
-    googleReviewUrl: "https://share.google/MRQwmxYEy8AevYKkl",
+    googleReviewUrl: "https://g.page/r/CQ5ttd-tMU1YEBM/review",
     // Google rating shown on the site. Update when the count changes.
     googleRating: "5.0",
     googleReviewCount: 37,

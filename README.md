@@ -19,9 +19,13 @@ Plain HTML/CSS/JS. No build step, no framework. Works on any static host
 - Anything in `[BRACKETS]` is placeholder copy waiting for real content.
 
 ## Booking
-Until a booking system is connected, "Book" buttons open a popup that drafts a
-text message to the shop (name, barber, time). To use a real booking page,
-paste its link into `shopBookingUrl` or a barber's `bookingUrl` in `config.js`.
+- Barbers with a `bookingUrl` in `config.js` (Booksy, etc.): their "Book with…"
+  buttons go straight to that page.
+- "Book next available barber" (and barbers without a link) opens a request form:
+  first/last name, phone, email, and a day + 30-minute time slot inside shop hours
+  (`openHours`, `slotMinutes`, `bookDaysAhead` in `config.js`). Sending opens the
+  client's Messages app with the request filled in, addressed to the shop phone;
+  the client taps send and whoever has the shop phone texts back to confirm.
 
 ## Preview locally
 ```

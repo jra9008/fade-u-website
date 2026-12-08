@@ -110,46 +110,104 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") viewer.classList.remove("open"); });
 
   /* ---------- Booking popup ----------
-     No booking system is connected yet, so this builds a text message
-     to the shop with the client's name, barber and time. */
+     "Book next available" (and any barber without their own booking link)
+     opens this form. Clients pick a day and a 30-minute slot inside shop
+     hours. Sending opens a text message to the shop's cell phone with the
+     request filled in; whoever has the shop phone texts back to confirm. */
+  const pad = (n) => String(n).padStart(2, "0");
+  const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const fmtTime = (min) => {
+    const h = Math.floor(min / 60), m = min % 60;
+    return `${((h + 11) % 12) + 1}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
+  };
+  const fmtDay = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+  // Slots for a date: every slotMinutes from opening, last one a slot before closing.
+  // For today, only slots at least 30 minutes from now.
+  function slotsFor(date) {
+    const hrs = shop.openHours[date.getDay()];
+    if (!hrs) return [];
+    const step = shop.slotMinutes || 30;
+    const open = toMin(hrs[0]), close = toMin(hrs[1]);
+    const now = new Date();
+    const isToday = date.toDateString() === now.toDateString();
+    const earliest = isToday ? now.getHours() * 60 + now.getMinutes() + 30 : 0;
+    const out = [];
+    for (let t = open; t + step <= close; t += step) if (t >= earliest) out.push(t);
+    return out;
+  }
+  function bookableDays() {
+    const days = [];
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    for (let i = 0; i < (shop.bookDaysAhead || 14); i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      if (slotsFor(d).length) days.push(d);
+    }
+    return days;
+  }
+
   const modal = document.createElement("div");
   modal.className = "modal";
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-labelledby", "book-title");
   modal.innerHTML = `
-    <form class="modal-box" id="book-form">
+    <form class="modal-box" id="book-form" novalidate>
       <h3 class="hd" id="book-title">Next up gets you</h3>
-      <p id="book-intro">Send the shop a quick text. The first barber open claims you and texts back with who and when.</p>
-      <label class="field">Your name<input name="name" required autocomplete="name" placeholder="First name"></label>
-      <label class="field">Barber
-        <select name="barber">
-          <option value="any">Next available</option>
-          ${barbers.map((b) => `<option value="${esc(b.id)}">${esc(window.FADEU.util.fullName(b))}</option>`).join("")}
-        </select>
-      </label>
-      <label class="field">When
-        <select name="when">
-          <option>As soon as possible</option><option>Later today</option><option>Tomorrow</option><option>This week</option>
-        </select>
-      </label>
-      <div class="btn-row" style="margin-top:20px">
-        <button class="btn btn-red" type="submit">Text the shop</button>
+      <p id="book-intro">Pick a time and we'll text the shop. The first barber open claims your spot and texts you back to confirm.</p>
+      <div class="field-row">
+        <label class="field">First name<input name="first" required autocomplete="given-name"></label>
+        <label class="field">Last name<input name="last" required autocomplete="family-name"></label>
+      </div>
+      <label class="field">Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(386) 555-0123"></label>
+      <label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <div class="field-row">
+        <label class="field">Day<select name="day" required></select></label>
+        <label class="field">Time<select name="time" required></select></label>
+      </div>
+      <p class="form-error" id="book-error" role="alert" hidden></p>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-red" type="submit">Send request</button>
         <button class="btn btn-cream" type="button" data-close>Cancel</button>
       </div>
-      <p style="margin:18px 0 0;font-size:13px">Rather talk? <a href="${tel}" style="text-decoration:underline">Call ${esc(shop.phoneDisplay)}</a></p>
+      <p class="fine">Sending opens a text to the shop with your request filled in. Just hit send.</p>
+      <p style="margin:10px 0 0;font-size:13px">Rather talk? <a href="${tel}" style="text-decoration:underline">Call ${esc(shop.phoneDisplay)}</a></p>
     </form>`;
   document.body.appendChild(modal);
   const form = modal.querySelector("form");
+  const errEl = modal.querySelector("#book-error");
   let lastFocus = null;
+  let preferred = null; // barber the client came from, if any
+
+  function fillDays() {
+    const days = bookableDays();
+    form.day.innerHTML = days.map((d, i) => {
+      const label = i === 0 && d.toDateString() === new Date().toDateString() ? "Today, " + fmtDay(d) : fmtDay(d);
+      return `<option value="${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}">${label}</option>`;
+    }).join("");
+    fillTimes();
+  }
+  function selectedDate() {
+    const [y, m, d] = form.day.value.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function fillTimes() {
+    if (!form.day.value) { form.time.innerHTML = ""; return; }
+    form.time.innerHTML = slotsFor(selectedDate()).map((t) => `<option value="${t}">${fmtTime(t)}</option>`).join("");
+  }
+  form.day.addEventListener("change", fillTimes);
 
   function openModal(barberId) {
     lastFocus = document.activeElement;
-    form.barber.value = barberId || "any";
-    const b = barbers.find((x) => x.id === barberId);
-    modal.querySelector("#book-title").textContent = b ? "Book with " + b.first : "Next up gets you";
+    preferred = barbers.find((x) => x.id === barberId) || null;
+    modal.querySelector("#book-title").textContent = preferred ? "Book with " + preferred.first : "Next up gets you";
+    modal.querySelector("#book-intro").textContent = preferred
+      ? `Pick a time and we'll text the shop to request ${preferred.first}. You'll get a text back to confirm.`
+      : "Pick a time and we'll text the shop. The first barber open claims your spot and texts you back to confirm.";
+    errEl.hidden = true;
+    fillDays();
     modal.classList.add("open");
-    form.name.focus();
+    form.first.focus();
   }
   function closeModal() {
     modal.classList.remove("open");
@@ -165,9 +223,26 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const b = barbers.find((x) => x.id === form.barber.value);
-    const who = b ? window.FADEU.util.fullName(b) : "the next available barber";
-    const body = `Hi Fade U! This is ${form.name.value.trim()}. I'd like to book with ${who} — ${form.when.value.toLowerCase()}. (sent from the website)`;
+    const v = (n) => form[n].value.trim();
+    const digits = v("phone").replace(/\D/g, "");
+    let msg = "";
+    if (!v("first") || !v("last")) msg = "Please enter your first and last name.";
+    else if (digits.length < 10) msg = "Please enter a phone number the shop can text back.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) msg = "Please enter a valid email.";
+    else if (!form.day.value || !form.time.value) msg = "Please pick a day and time.";
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+    errEl.hidden = true;
+
+    const when = `${fmtDay(selectedDate())} at ${fmtTime(Number(form.time.value))}`;
+    const body = [
+      "FADE U APPOINTMENT REQUEST",
+      `Name: ${v("first")} ${v("last")}`,
+      `Phone: ${v("phone")}`,
+      `Email: ${v("email")}`,
+      `When: ${when}`,
+      `Barber: ${preferred ? window.FADEU.util.fullName(preferred) : "Next available"}`,
+      "(sent from the Fade U website)"
+    ].join("\n");
     window.location.href = "sms:" + shop.phone + "?&body=" + encodeURIComponent(body);
     closeModal();
   });

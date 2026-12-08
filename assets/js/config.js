@@ -15,6 +15,16 @@ window.FADEU = {
       ["Mon – Sat", "9am – 6pm"],
       ["Sunday", "10am – 4pm"]
     ],
+    // Opening hours used for booking time slots, 24-hour clock.
+    // 0 = Sunday … 6 = Saturday. Set a day to null if closed.
+    // Keep this matching "hours" above.
+    openHours: {
+      0: ["10:00", "16:00"],
+      1: ["09:00", "18:00"], 2: ["09:00", "18:00"], 3: ["09:00", "18:00"],
+      4: ["09:00", "18:00"], 5: ["09:00", "18:00"], 6: ["09:00", "18:00"]
+    },
+    slotMinutes: 30,     // time between appointment slots
+    bookDaysAhead: 14,   // how many days ahead clients can request
     instagram: "fadeu_",
     googleReviewUrl: "https://share.google/MRQwmxYEy8AevYKkl",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).

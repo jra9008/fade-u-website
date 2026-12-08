@@ -18,7 +18,7 @@
     : "";
   const cuts = (b.cuts && b.cuts.length)
     ? b.cuts.map((c) => util.cutHTML(c)).join("")
-    : Array.from({ length: 5 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
+    : Array.from({ length: 6 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
   const reviews = Array.from({ length: 2 }, () => `
     <div class="review">
       <div class="stars" aria-hidden="true">★★★★★</div>

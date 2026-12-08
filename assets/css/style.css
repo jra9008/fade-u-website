@@ -91,7 +91,8 @@ main { padding: 24px clamp(16px,5vw,72px) 72px; }
 .grid { display: grid; gap: 18px; }
 .grid-barbers { grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
 .grid-gallery { grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; }
-.grid-cuts    { grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; }
+.grid-cuts    { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 520px) { .grid-cuts { grid-template-columns: repeat(2, 1fr); } }
 .grid-reviews { grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 14px; }
 
 /* ---------- Cards ---------- */

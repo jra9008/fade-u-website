@@ -47,7 +47,7 @@ window.FADEU = {
         "At Fade U, we believe a great barbershop experience goes beyond just a haircut. Our goal is to provide premium services in a clean, comfortable, and family-friendly environment where every client feels welcomed and valued.",
         "Whether you’re a first-time visitor or a returning client, our priority is to make sure you feel at home and leave looking and feeling your best. We appreciate the opportunity to earn your trust and look forward to welcoming you to Fade U Barbershop!"
       ],
-      // Showcase cuts (up to 5). Describe only the cut itself (fade, taper,
+      // Showcase cuts (up to 6). Describe only the cut itself (fade, taper,
       // line-up, design) — not styles like twists or braids. pos = which part of the photo stays in the
       // frame: "left-right% top-bottom%". These also fill the Gallery page.
       cuts: [
@@ -75,6 +75,14 @@ window.FADEU = {
         "With 3 years behind the clippers, my approach is simple: Quality over quantity, every time. 💈",
         "I’m passionate about delivering clean, detailed cuts while making sure every client feels welcomed, comfortable, and taken care of. I take pride in great customer service, building genuine connections, and creating a family-friendly experience where everyone feels at home.",
         "Whether it’s your first visit or you’re a regular, I look forward to having you in my chair! 🤝🔥"
+      ],
+      cuts: [
+        { src: "assets/img/cuts/jesse-1.jpg", alt: "Skin fade with a line-up and beard edge-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/jesse-2.jpg", alt: "Low taper with a line-up and beard shape-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/jesse-3.jpg", alt: "Burst fade mullet", pos: "50% 35%" },
+        { src: "assets/img/cuts/jesse-4.jpg", alt: "Mid skin fade with a line-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/jesse-5.jpg", alt: "Taper with a line-up and beard shape-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/jesse-6.jpg", alt: "Low taper with a sharp line-up", pos: "50% 40%" }
       ],
       bookingUrl: "https://book.altivoone.com/jayaruhcutz",
       instagram: ""

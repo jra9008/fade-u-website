@@ -68,7 +68,12 @@ window.FADEU = {
       photoPos: "50% 50%",
       photoFit: "contain",
       photoBg: "#FFDB4D",
-      bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      bioHeading: "✂️ JayArUhCutz | Florida Licensed Professional Barber",
+      bio: [
+        "With 3 years behind the clippers, my approach is simple: Quality over quantity, every time. 💈",
+        "I’m passionate about delivering clean, detailed cuts while making sure every client feels welcomed, comfortable, and taken care of. I take pride in great customer service, building genuine connections, and creating a family-friendly experience where everyone feels at home.",
+        "Whether it’s your first visit or you’re a regular, I look forward to having you in my chair! 🤝🔥"
+      ],
       bookingUrl: "https://book.altivoone.com/jayaruhcutz",
       instagram: ""
     },

@@ -19,12 +19,9 @@
   const cuts = (b.cuts && b.cuts.length)
     ? b.cuts.map((c) => util.cutHTML(c)).join("")
     : Array.from({ length: 6 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
-  const reviews = Array.from({ length: 2 }, () => `
-    <div class="review">
-      <div class="stars" aria-hidden="true">★★★★★</div>
-      <p>[REVIEW ABOUT THIS BARBER]</p>
-      <div class="who">[CLIENT NAME]</div>
-    </div>`).join("");
+  // Only this barber's reviews; the section is hidden until there are some.
+  const mine = (window.FADEU.reviews || []).filter((r) => r.barber === b.id);
+  const reviews = mine.map((r) => util.reviewHTML(r, false)).join("");
 
   el.innerHTML = `
     ${util.photoHTML(b, "profile-photo")}
@@ -40,8 +37,8 @@
     <h2 class="hd h-sub">Recent cuts</h2>
     <div class="grid grid-cuts">${cuts}</div>
 
-    <h2 class="hd h-sub">What clients say</h2>
-    <div class="grid grid-reviews">${reviews}</div>
+    ${mine.length ? `<h2 class="hd h-sub">What clients say</h2>
+    <div class="grid grid-reviews">${reviews}</div>` : ""}
 
     <div style="margin-top:32px">${util.bookButton(b, "btn-navy")}</div>`;
 })();

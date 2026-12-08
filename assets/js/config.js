@@ -27,6 +27,10 @@ window.FADEU = {
     bookDaysAhead: 30,   // how many days ahead clients can request
     instagram: "fadeu_",
     googleReviewUrl: "https://share.google/MRQwmxYEy8AevYKkl",
+    // Google rating shown on the site. Update when the count changes.
+    googleRating: "5.0",
+    googleReviewCount: 37,
+    googleListingUrl: "https://www.google.com/maps/search/?api=1&query=Fade+U+Barber+shop+633+S+Woodland+Blvd+DeLand+FL",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).
     // Leave "" to have "Book next available" send a text to the shop instead.
     shopBookingUrl: ""
@@ -132,6 +136,25 @@ window.FADEU = {
       ],
       bookingUrl: "https://booksy.com/en-us/dl/show-business/1422781",
       instagram: "sci_fictional"
+    }
+  ],
+
+  /* ---- Google reviews shown on the site ----
+     Copied from Google. barber: the barber's id, or "" for a shop review.
+     Reviews tagged with a barber also appear on that barber's profile.
+     Use first name + last initial only. Newest first. */
+  reviews: [
+    {
+      name: "Bryant F.", barber: "jesse",
+      text: "Jesse absolutely killed it with my haircut! He took his time, paid attention to the little details, and made sure I was happy with the cut. The whole barbershop has a great vibe, and I felt welcomed from the moment I walked in. I left feeling fresh and looking great. Definitely recommend Jesse to anyone looking for a great haircut, good conversation, and even better vibes. I’ll definitely be back!"
+    },
+    {
+      name: "Desmond K.", barber: "jesse",
+      text: "New owner with talented barbers. My personal barber, Jesse, is new there as well and I followed him to this new location. If you are new to Deland or looking for a change, give Jesse an opportunity. Book an appointment. You won't regret it!"
+    },
+    {
+      name: "Maria G.", barber: "jesse",
+      text: "Love this place! My boys are 5 and 7, and Jesse has been cutting their hair for a while now. He’s amazing with kids, always patient, friendly, and makes them feel comfortable. The barbershop is clean and welcoming, and I love that they have a game for the kids to play while they wait. It’s those little touches that make the experience even better. Highly recommend Jesse, especially if you’re looking for a great barber for your little ones!"
     }
   ]
 };

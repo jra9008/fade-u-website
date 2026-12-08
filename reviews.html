@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body data-page="reviews">
 <header id="site-header"></header>
@@ -17,18 +17,14 @@
 <main>
   <div class="narrow pane">
     <h1 class="hd h-page" style="margin-bottom:8px">Reviews &amp; location</h1>
-    <div style="font-size:15px;color:var(--ink-muted);margin-bottom:18px">
-      <span class="stars" aria-hidden="true" style="font-size:18px">★★★★★</span><br>
-      [GOOGLE RATING] · [REVIEW COUNT] reviews
+    <div class="rating-big" id="rating"></div>
+    <div class="btn-row">
+      <a class="btn btn-navy" id="review-btn" href="#" target="_blank" rel="noopener">Leave a Google review</a>
+      <a class="btn btn-ghost" id="all-reviews" href="#" target="_blank" rel="noopener">Read all on Google</a>
     </div>
-    <a class="btn btn-navy" id="review-btn" href="#" target="_blank" rel="noopener">Leave a Google review</a>
 
-    <!-- Paste real Google reviews into these cards -->
-    <div class="grid grid-reviews" style="margin-top:28px">
-      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
-      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
-      <div class="review"><div class="stars" aria-hidden="true">★★★★★</div><p>[CUSTOMER REVIEW TEXT]</p><div class="who">[CLIENT NAME]</div></div>
-    </div>
+    <!-- Reviews come from the "reviews" list in assets/js/config.js -->
+    <div class="grid grid-reviews" id="review-list" style="margin-top:28px"></div>
 
     <iframe class="map" id="map" title="Map to Fade U Barbershop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <p class="body" id="addr" style="margin:14px 0 0;font-weight:600"></p>
@@ -50,6 +46,13 @@
     const { shop, util } = window.FADEU;
     const full = shop.address + ", " + shop.city;
     document.getElementById("review-btn").href = shop.googleReviewUrl;
+    document.getElementById("all-reviews").href = shop.googleListingUrl;
+    document.getElementById("rating").innerHTML =
+      `<span class="rating-num">${util.esc(shop.googleRating)}</span>
+       <span class="stars" aria-hidden="true">★★★★★</span>
+       <span class="rating-sub">${util.esc(shop.googleReviewCount)} Google reviews</span>`;
+    document.getElementById("review-list").innerHTML =
+      (window.FADEU.reviews || []).map((r) => util.reviewHTML(r, true)).join("");
     document.getElementById("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(full) + "&z=16&output=embed";
     document.getElementById("addr").textContent = full;
     document.getElementById("dir-btn").href = util.mapsUrl;

@@ -21,6 +21,15 @@
       if (!b.photo) return `<div class="${cls} ph">[BARBER PHOTO]</div>`;
       return `<div class="${cls}" style="background:${b.photoBg || "#E4E0D5"}"><img src="${esc(b.photo)}" alt="${esc(window.FADEU.util.fullName(b))}" loading="lazy" style="object-fit:${b.photoFit || "cover"};object-position:${b.photoPos || "50% 50%"}"></div>`;
     },
+    // A review card. showBarber adds "about Jesse" under the name.
+    reviewHTML(r, showBarber) {
+      const b = r.barber && barbers.find((x) => x.id === r.barber);
+      return `<figure class="review">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>${esc(r.text)}</blockquote>
+        <figcaption class="who">${esc(r.name)}${showBarber && b ? ` <span class="about">on <a href="profile.html?id=${esc(b.id)}">${esc(b.first)}</a></span>` : ""}</figcaption>
+      </figure>`;
+    },
     // A cut photo tile; tapping it opens the full photo.
     cutHTML(c, caption) {
       return `<button type="button" class="tile tile-tall card zoom" data-zoom="${esc(c.src)}" data-alt="${esc(c.alt || "")}" aria-label="View larger: ${esc(c.alt || "haircut")}">
@@ -57,6 +66,7 @@
             <a class="btn btn-white" href="${tel}">Call ${esc(shop.phoneDisplay)}</a>
           </div>
           <div class="hero-info">
+            ${shop.googleRating ? `<a class="hero-rating" href="reviews.html"><span aria-hidden="true">★</span> ${esc(shop.googleRating)} on Google · ${esc(shop.googleReviewCount)} reviews</a><br>` : ""}
             <a href="${mapsUrl}" target="_blank" rel="noopener">${esc(shop.address)}, ${esc(shop.city)}</a><br>${esc(hoursLine)}
           </div>
         </div>

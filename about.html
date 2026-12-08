@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body data-page="about">
 <header id="site-header"></header>
@@ -19,7 +19,17 @@
     <h1 class="hd h-page" style="margin-bottom:20px">About Fade U</h1>
     <p class="body" style="margin:0 0 16px">At Fade U, we believe a great barbershop experience goes beyond just a haircut. Our goal is to provide premium services in a clean, comfortable, and family-friendly environment where every client feels welcomed and valued.</p>
     <p class="body" style="margin:0 0 18px">Fade U is owned by Bryan, a barber with over five years in the industry and a true passion for the craft.</p>
-    <a class="btn btn-red" href="profile.html?id=bryan" style="margin-bottom:36px">Meet the owner →</a>
+    <!-- Grand opening photos: tap either one to see it full size -->
+    <h2 class="hd" style="font-size:30px;margin:8px 0 12px">Our grand opening</h2>
+    <div class="grid grid-opening">
+      <button type="button" class="tile tile-wide card zoom" data-zoom="assets/img/grand-opening-1.jpg" data-alt="The Fade U team and family outside the shop at the grand opening" aria-label="View larger: grand opening outside the shop">
+        <img src="assets/img/grand-opening-1.jpg" alt="The Fade U team and family outside the shop at the grand opening" loading="lazy">
+      </button>
+      <button type="button" class="tile tile-wide card zoom" data-zoom="assets/img/grand-opening-2.jpg" data-alt="The Fade U team and family inside the shop at the grand opening ribbon cutting" aria-label="View larger: grand opening inside the shop">
+        <img src="assets/img/grand-opening-2.jpg" alt="The Fade U team and family inside the shop at the grand opening ribbon cutting" loading="lazy">
+      </button>
+    </div>
+    <a class="btn btn-red" href="profile.html?id=bryan" style="margin:22px 0 36px">Meet the owner →</a>
 
     <h2 class="hd" style="font-size:30px;margin:0 0 14px">Our barbers</h2>
     <div class="btn-row" id="barber-links"></div>

@@ -140,6 +140,8 @@ main { padding: 24px clamp(16px,5vw,72px) 72px; }
 .tile { aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; }
 .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile-tall { aspect-ratio: 4/5; }
+.tile-wide { aspect-ratio: 4/3; }
+.grid-opening { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px,2vw,16px); }
 button.tile { padding: 0; border: 0; cursor: zoom-in; position: relative; background: var(--line); width: 100%; }
 button.tile:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .tile-cap {

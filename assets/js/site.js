@@ -52,14 +52,14 @@
       header.innerHTML = `
         <div class="slim">
           <a class="btn btn-white" href="index.html">← All barbers</a>
-          <a href="index.html" aria-label="Fade U home"><img src="assets/img/logo.jpg" alt="Fade U Barbershop"></a>
+          <a href="index.html" aria-label="Fade U home"><img src="assets/img/logo-cutout.png" alt="Fade U Barbershop"></a>
         </div>
         <div class="pole" aria-hidden="true"></div>`;
     } else {
       const tabs = [["home", "index.html", "Home"], ["about", "about.html", "About"], ["gallery", "gallery.html", "Gallery"], ["reviews", "reviews.html", "Reviews & Location"]];
       header.innerHTML = `
         <div class="hero">
-          <a href="index.html" aria-label="Fade U home"><img class="hero-logo" src="assets/img/logo.jpg" alt="Fade U Barbershop"></a>
+          <a href="index.html" aria-label="Fade U home"><img class="hero-logo" src="assets/img/logo-cutout.png" alt="Fade U Barbershop"></a>
           <p class="hero-tag">${esc(shop.tagline)}</p>
           <div class="btn-row">
             ${nextAvailableButton("btn-red")}

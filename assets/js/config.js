@@ -69,7 +69,7 @@ window.FADEU = {
       photoFit: "contain",
       photoBg: "#FFDB4D",
       bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
-      bookingUrl: "",
+      bookingUrl: "https://book.altivoone.com/jayaruhcutz",
       instagram: ""
     },
     {

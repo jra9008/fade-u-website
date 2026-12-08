@@ -117,7 +117,8 @@ window.FADEU = {
         { src: "assets/img/cuts/scifi-2.jpg", alt: "High skin fade with a sharp line-up and beard edge-up", pos: "50% 35%" },
         { src: "assets/img/cuts/scifi-3.jpg", alt: "Kids' cut with a custom freestyle hair design", pos: "50% 50%" },
         { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade", pos: "50% 40%" },
-        { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" }
+        { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" },
+        { src: "assets/img/cuts/scifi-6.jpg", alt: "Taper with a line-up and hard part", pos: "60% 50%" }
       ],
       bookingUrl: "https://booksy.com/en-us/dl/show-business/1422781",
       instagram: "sci_fictional"

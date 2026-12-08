@@ -22,7 +22,8 @@ Plain HTML/CSS/JS. No build step, no framework. Works on any static host
 - Barbers with a `bookingUrl` in `config.js` (Booksy, etc.): their "Book with…"
   buttons go straight to that page.
 - "Book next available barber" (and barbers without a link) opens a request form:
-  first/last name, phone, email, and a day + 30-minute time slot inside shop hours
+  first/last name, phone, email, a day picked on a month calendar, and a
+  30-minute time slot (dropdown) inside shop hours
   (`openHours`, `slotMinutes`, `bookDaysAhead` in `config.js`). Sending opens the
   client's Messages app with the request filled in, addressed to the shop phone;
   the client taps send and whoever has the shop phone texts back to confirm.

@@ -161,10 +161,11 @@
       </div>
       <label class="field">Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(386) 555-0123"></label>
       <label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-      <div class="field-row">
-        <label class="field">Day<select name="day" required></select></label>
-        <label class="field">Time<select name="time" required></select></label>
-      </div>
+      <div class="field" id="cal-label">Day</div>
+      <input type="hidden" name="day">
+      <div class="cal" id="book-cal" role="group" aria-labelledby="cal-label"></div>
+      <p class="cal-picked" id="cal-picked" aria-live="polite"></p>
+      <label class="field">Time<select name="time" required></select></label>
       <p class="form-error" id="book-error" role="alert" hidden></p>
       <div class="btn-row" style="margin-top:8px">
         <button class="btn btn-red" type="submit">Send request</button>
@@ -237,14 +238,69 @@
   let lastFocus = null;
   let preferred = null; // barber the client came from, if any
 
+  /* Month calendar: bookable days are buttons, everything else is greyed out. */
+  const cal = modal.querySelector("#book-cal");
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  let bookable = new Set();
+  let viewMonth = null; // first day of the month on screen
+
   function fillDays() {
     const days = bookableDays();
-    form.day.innerHTML = days.map((d, i) => {
-      const label = i === 0 && d.toDateString() === new Date().toDateString() ? "Today, " + fmtDay(d) : fmtDay(d);
-      return `<option value="${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}">${label}</option>`;
-    }).join("");
+    bookable = new Set(days.map(iso));
+    form.day.value = days.length ? iso(days[0]) : "";
+    const first = days[0] || new Date();
+    viewMonth = new Date(first.getFullYear(), first.getMonth(), 1);
+    renderCal();
     fillTimes();
   }
+  function renderCal() {
+    const y = viewMonth.getFullYear(), m = viewMonth.getMonth();
+    const keys = [...bookable].sort();
+    const minMonth = keys.length ? keys[0].slice(0, 7) : "";
+    const maxMonth = keys.length ? keys[keys.length - 1].slice(0, 7) : "";
+    const thisMonth = `${y}-${pad(m + 1)}`;
+    const todayKey = iso(new Date());
+    const lead = new Date(y, m, 1).getDay();
+    const count = new Date(y, m + 1, 0).getDate();
+    let cells = "";
+    for (let i = 0; i < lead; i++) cells += `<span></span>`;
+    for (let d = 1; d <= count; d++) {
+      const key = `${thisMonth}-${pad(d)}`;
+      const label = new Date(y, m, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+      const cls = (key === todayKey ? " today" : "");
+      cells += bookable.has(key)
+        ? `<button type="button" class="cal-day${cls}" data-day="${key}" aria-pressed="${key === form.day.value}" aria-label="${label}">${d}</button>`
+        : `<span class="cal-day off${cls}" aria-hidden="true">${d}</span>`;
+    }
+    cal.innerHTML = `
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-cal="-1" aria-label="Previous month" ${thisMonth <= minMonth ? "disabled" : ""}>‹</button>
+        <strong>${viewMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</strong>
+        <button type="button" class="cal-nav" data-cal="1" aria-label="Next month" ${thisMonth >= maxMonth ? "disabled" : ""}>›</button>
+      </div>
+      <div class="cal-grid">
+        ${["S", "M", "T", "W", "T", "F", "S"].map((w) => `<span class="cal-wd" aria-hidden="true">${w}</span>`).join("")}
+        ${cells}
+      </div>`;
+    const picked = modal.querySelector("#cal-picked");
+    picked.textContent = form.day.value ? fmtDay(selectedDate()) + (form.day.value === todayKey ? " (today)" : "") : "No open days in the next two weeks. Please call the shop.";
+  }
+  cal.addEventListener("click", (e) => {
+    const day = e.target.closest("[data-day]");
+    if (day) {
+      form.day.value = day.dataset.day;
+      renderCal(); fillTimes();
+      cal.querySelector(`[data-day="${day.dataset.day}"]`).focus();
+      return;
+    }
+    const nav = e.target.closest("[data-cal]");
+    if (nav && !nav.disabled) {
+      viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + Number(nav.dataset.cal), 1);
+      renderCal();
+      const again = cal.querySelector(`[data-cal="${nav.dataset.cal}"]`);
+      (again && !again.disabled ? again : cal.querySelector(".cal-nav:not([disabled])"))?.focus();
+    }
+  });
   function selectedDate() {
     const [y, m, d] = form.day.value.split("-").map(Number);
     return new Date(y, m - 1, d);
@@ -253,7 +309,6 @@
     if (!form.day.value) { form.time.innerHTML = ""; return; }
     form.time.innerHTML = slotsFor(selectedDate()).map((t) => `<option value="${t}">${fmtTime(t)}</option>`).join("");
   }
-  form.day.addEventListener("change", fillTimes);
 
   function openModal(barberId) {
     lastFocus = document.activeElement;

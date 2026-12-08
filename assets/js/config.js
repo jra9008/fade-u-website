@@ -155,6 +155,18 @@ window.FADEU = {
     {
       name: "Maria G.", barber: "jesse",
       text: "Love this place! My boys are 5 and 7, and Jesse has been cutting their hair for a while now. He’s amazing with kids, always patient, friendly, and makes them feel comfortable. The barbershop is clean and welcoming, and I love that they have a game for the kids to play while they wait. It’s those little touches that make the experience even better. Highly recommend Jesse, especially if you’re looking for a great barber for your little ones!"
+    },
+    {
+      name: "Matthew G.", barber: "bryan",
+      text: "Have been going to Brian for a while and he’s always consistent with his haircuts, they take pride in keeping a clean shop, and everyone there is super patient and friendly with customers."
+    },
+    {
+      name: "Sharonda H.", barber: "bryan",
+      text: "My husband went here for the first time and service was wonderful, you are greeted when you walked in the door, friendly, clean environment, and the cut 10/10 … thanks Bryan for the hospitality!!"
+    },
+    {
+      name: "Isaiah G.", barber: "bryan",
+      text: "Bryan is the best barber and he will make sure you’re happy with your haircut by end of your visit! I will be visiting again when I need haircut."
     }
   ]
 };

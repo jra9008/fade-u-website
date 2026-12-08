@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="about">
 <header id="site-header"></header>
@@ -37,7 +37,7 @@
   (function () {
     const { barbers, shop, util } = window.FADEU;
     document.getElementById("barber-links").innerHTML = barbers
-      .map((b) => `<a class="btn btn-ghost" href="profile.html?id=${util.esc(b.id)}">${util.esc(b.name)} →</a>`).join("");
+      .map((b) => `<a class="btn btn-ghost" href="profile.html?id=${util.esc(b.id)}">${util.esc(util.fullName(b))} →</a>`).join("");
     document.getElementById("hours").innerHTML = shop.hours
       .map((h) => `<tr><td>${util.esc(h[0])}</td><td>${util.esc(h[1])}</td></tr>`).join("");
   })();

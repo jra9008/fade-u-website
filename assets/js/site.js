@@ -13,9 +13,13 @@
   /* ---------- Helpers other pages use ---------- */
   window.FADEU.util = {
     esc, tel, mapsUrl,
+    // "Jesse (JayArUhCutz)" as plain text, or the name alone if no alias.
+    fullName(b) { return b.alias ? `${b.name} (${b.alias})` : b.name; },
+    // Same, for big headings: alias set smaller so the name leads.
+    nameHTML(b) { return esc(b.name) + (b.alias ? ` <span class="alias">(${esc(b.alias)})</span>` : ""); },
     photoHTML(b, cls) {
       if (!b.photo) return `<div class="${cls} ph">[BARBER PHOTO]</div>`;
-      return `<div class="${cls}" style="background:${b.photoBg || "#E4E0D5"}"><img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy" style="object-fit:${b.photoFit || "cover"};object-position:${b.photoPos || "50% 50%"}"></div>`;
+      return `<div class="${cls}" style="background:${b.photoBg || "#E4E0D5"}"><img src="${esc(b.photo)}" alt="${esc(window.FADEU.util.fullName(b))}" loading="lazy" style="object-fit:${b.photoFit || "cover"};object-position:${b.photoPos || "50% 50%"}"></div>`;
     },
     // A cut photo tile; tapping it opens the full photo.
     cutHTML(c, caption) {
@@ -121,7 +125,7 @@
       <label class="field">Barber
         <select name="barber">
           <option value="any">Next available</option>
-          ${barbers.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("")}
+          ${barbers.map((b) => `<option value="${esc(b.id)}">${esc(window.FADEU.util.fullName(b))}</option>`).join("")}
         </select>
       </label>
       <label class="field">When
@@ -162,7 +166,7 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const b = barbers.find((x) => x.id === form.barber.value);
-    const who = b ? b.name : "the next available barber";
+    const who = b ? window.FADEU.util.fullName(b) : "the next available barber";
     const body = `Hi Fade U! This is ${form.name.value.trim()}. I'd like to book with ${who} — ${form.when.value.toLowerCase()}. (sent from the website)`;
     window.location.href = "sms:" + shop.phone + "?&body=" + encodeURIComponent(body);
     closeModal();

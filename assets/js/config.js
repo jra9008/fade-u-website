@@ -24,6 +24,7 @@ window.FADEU = {
 
   /* ---- Barbers ----
      id:         used in the profile link (profile.html?id=bryan)
+     alias:      optional business name, shown as "Jesse (JayArUhCutz)"
      bookingUrl: the barber's own booking link. Leave "" and the button
                  texts the shop asking for that barber.
      instagram:  handle without @, or "" to hide
@@ -61,7 +62,8 @@ window.FADEU = {
     },
     {
       id: "jesse",
-      name: "JayArUhCutz",
+      name: "Jesse",
+      alias: "JayArUhCutz", // business name, shown in parentheses
       first: "Jesse",
       title: "Barber",
       photo: "assets/img/jesse.jpg",

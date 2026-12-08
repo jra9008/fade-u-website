@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="home">
 <header id="site-header"></header>
@@ -41,9 +41,9 @@
     document.getElementById("barber-count").textContent = barbers.length + " barbers · tap a profile to see their work and book";
     document.getElementById("barber-grid").innerHTML = barbers.map((b) => `
       <article class="card barber-card">
-        <a href="profile.html?id=${util.esc(b.id)}" aria-label="${util.esc(b.name)} profile">${util.photoHTML(b, "photo")}</a>
+        <a href="profile.html?id=${util.esc(b.id)}" aria-label="${util.esc(util.fullName(b))} profile">${util.photoHTML(b, "photo")}</a>
         <div class="meta">
-          <h2 class="hd name" style="margin:0">${util.esc(b.name)}</h2>
+          <h2 class="hd name" style="margin:0">${util.nameHTML(b)}</h2>
           <div class="eyebrow">${util.esc(b.title)}</div>
           <a class="btn btn-navy" href="profile.html?id=${util.esc(b.id)}">View profile</a>
         </div>

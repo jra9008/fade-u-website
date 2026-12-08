@@ -12,7 +12,7 @@
     return;
   }
 
-  document.title = b.name + " · Fade U Barbershop";
+  document.title = util.fullName(b) + " · Fade U Barbershop";
   const ig = b.instagram
     ? `<p style="margin:14px 0 0"><a href="https://instagram.com/${util.esc(b.instagram)}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">@${util.esc(b.instagram)} on Instagram</a></p>`
     : "";
@@ -28,7 +28,7 @@
 
   el.innerHTML = `
     ${util.photoHTML(b, "profile-photo")}
-    <h1 class="hd" style="margin:0 0 6px;font-size:clamp(44px,8vw,72px)">${util.esc(b.name)}</h1>
+    <h1 class="hd" style="margin:0 0 6px;font-size:clamp(44px,8vw,72px)">${util.nameHTML(b)}</h1>
     <div class="eyebrow" style="font-size:13px;margin-bottom:18px">${util.esc(b.title)}</div>
     ${util.bookButton(b, "btn-red")}
     ${ig}

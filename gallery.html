@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="gallery">
 <header id="site-header"></header>
@@ -51,13 +51,13 @@
     function show(id) {
       const list = id === "all" ? all : all.filter((x) => x.b.id === id);
       grid.innerHTML = list.length
-        ? list.map((x) => util.cutHTML(x.c, x.b.name)).join("")
+        ? list.map((x) => util.cutHTML(x.c, util.fullName(x.b))).join("")
         : Array.from({ length: 6 }, () => `<div class="tile tile-tall ph">[CUT PHOTO]</div>`).join("");
       filters.querySelectorAll("button").forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.f === id));
     }
 
     if (withCuts.length > 1) {
-      filters.innerHTML = [["all", "All"]].concat(withCuts.map((b) => [b.id, b.name]))
+      filters.innerHTML = [["all", "All"]].concat(withCuts.map((b) => [b.id, util.fullName(b)]))
         .map(([id, label]) => `<button type="button" class="btn tab" data-f="${util.esc(id)}">${util.esc(label)}</button>`).join("");
       filters.addEventListener("click", (e) => { const t = e.target.closest("[data-f]"); if (t) show(t.dataset.f); });
     }

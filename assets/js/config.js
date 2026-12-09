@@ -29,7 +29,7 @@ window.FADEU = {
     googleReviewUrl: "https://g.page/r/CQ5ttd-tMU1YEBM/review",
     // Google rating shown on the site. Update when the count changes.
     googleRating: "5.0",
-    googleReviewCount: 37,
+    googleReviewCount: 40,
     googleListingUrl: "https://www.google.com/maps/search/?api=1&query=Fade+U+Barber+shop+633+S+Woodland+Blvd+DeLand+FL",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).
     // Leave "" to have "Book next available" send a text to the shop instead.

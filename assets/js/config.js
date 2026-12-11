@@ -113,29 +113,16 @@ window.FADEU = {
       instagram: ""
     },
     {
-      id: "scifi",
-      name: "Sci Fi",
-      first: "Sci Fi",
+      id: "nico",
+      name: "Nico",
+      first: "Nico",
       title: "Barber",
-      photo: "assets/img/scifi.jpg",
-      photoPos: "50% 38%",
-      photoFit: "cover",
-      photoBg: "#111",
-      bioHeading: "About Sci-Fi 🧑🏼‍🚀💈",
-      bio: [
-        "12 years in business with over 400 five-star reviews on three platforms including Google, Yelp & Facebook! I have serviced over 7,000 clients & 25 celebrities!",
-        "PA's Top Rated - Multi Award Winning Celebrity Barber Sci-Fi 🧑🏼‍🚀💈 I am from Another Planet & I come in peace ✌🏽 to provide you with confidence past the galaxy's edge! 🌌"
-      ],
-      cuts: [
-        { src: "assets/img/cuts/scifi-1.jpg", alt: "Fresh cut by Sci Fi", pos: "50% 45%" },
-        { src: "assets/img/cuts/scifi-2.jpg", alt: "High skin fade with a sharp line-up and beard edge-up", pos: "50% 35%" },
-        { src: "assets/img/cuts/scifi-3.jpg", alt: "Kids' cut with a custom freestyle hair design", pos: "50% 50%" },
-        { src: "assets/img/cuts/scifi-4.jpg", alt: "Drop fade", pos: "50% 40%" },
-        { src: "assets/img/cuts/scifi-5.jpg", alt: "Skin fade with a crisp line-up and shaped beard", pos: "50% 40%" },
-        { src: "assets/img/cuts/scifi-6.jpg", alt: "Taper with a line-up and hard part", pos: "60% 50%" }
-      ],
-      bookingUrl: "https://booksy.com/en-us/dl/show-business/1422781",
-      instagram: "sci_fictional"
+      photo: "assets/img/nico.jpg",
+      photoPos: "50% 8%",
+      bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      cuts: [],
+      bookingUrl: "",
+      instagram: ""
     }
   ],
 

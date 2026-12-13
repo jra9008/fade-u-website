@@ -107,7 +107,8 @@ window.FADEU = {
       name: "Neko J",
       first: "Neko",
       title: "Barber",
-      photo: "",
+      photo: "assets/img/neko.jpg",
+      photoPos: "50% 0%",
       bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
       bookingUrl: "",
       instagram: ""
@@ -131,6 +132,10 @@ window.FADEU = {
      Reviews tagged with a barber also appear on that barber's profile.
      Use first name + last initial only. Newest first. */
   reviews: [
+    {
+      name: "Jomar B.", barber: "neko",
+      text: "10/10 Neko cut ma shi fire finna get hella huzz w this 😂😂😂😂"
+    },
     {
       name: "Bryant F.", barber: "jesse",
       text: "Jesse absolutely killed it with my haircut! He took his time, paid attention to the little details, and made sure I was happy with the cut. The whole barbershop has a great vibe, and I felt welcomed from the moment I walked in. I left feeling fresh and looking great. Definitely recommend Jesse to anyone looking for a great haircut, good conversation, and even better vibes. I’ll definitely be back!"

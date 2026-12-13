@@ -45,3 +45,13 @@ Pages load the scripts in `assets/js/` with a timestamp, so edits to
 ```
 sed -i 's/style.css?v=3"/style.css?v=3"/g' *.html
 ```
+
+## Header video
+
+The looping video behind the logo is `assets/video/hero.mp4` (silent, ~42 s, 720p, about 5 MB).
+To replace it, compress a new clip the same way, e.g.:
+
+    ffmpeg -i input.mov -an -vf "setpts=PTS/5,fps=30,scale=1280:-2" -t 42 -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 30 -movflags +faststart assets/video/hero.mp4
+
+The still photo `assets/img/shop-interior.jpg` shows while the video loads, and instead of it for
+visitors who have reduced motion or data saving turned on.

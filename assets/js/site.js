@@ -59,6 +59,7 @@
       const tabs = [["home", "index.html", "Home"], ["about", "about.html", "About"], ["gallery", "gallery.html", "Gallery"], ["reviews", "reviews.html", "Reviews & Location"]];
       header.innerHTML = `
         <div class="hero">
+          ${heroVideoHTML()}
           <a href="index.html" aria-label="Fade U home"><img class="hero-logo" src="assets/img/logo-cutout.png" alt="Fade U Barbershop"></a>
           <p class="hero-tag">${esc(shop.tagline)}</p>
           <div class="btn-row">
@@ -74,7 +75,25 @@
         <nav class="tabs" aria-label="Main">
           ${tabs.map(([id, href, label]) => `<a class="btn tab" href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
         </nav>`;
+      startHeroVideo();
     }
+  }
+
+  // Looping shop video behind the header. Skipped for people who ask for
+  // reduced motion or data saving; they keep the still shop photo.
+  function heroVideoHTML() {
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) return "";
+    return `<video class="hero-video" src="assets/video/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>`;
+  }
+  function startHeroVideo() {
+    const v = document.querySelector(".hero-video");
+    if (!v) return;
+    v.muted = true;
+    v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
   }
 
   function nextAvailableButton(cls) {

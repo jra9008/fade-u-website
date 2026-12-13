@@ -159,6 +159,18 @@ window.FADEU = {
     {
       name: "Isaiah G.", barber: "bryan",
       text: "Bryan is the best barber and he will make sure you’re happy with your haircut by end of your visit! I will be visiting again when I need haircut."
+    },
+    {
+      name: "Steve P.", barber: "nico",
+      text: "Great atmosphere! The barbers are very professional and show world class customer service. Nico cut my hair and he did a fantastic job"
+    },
+    {
+      name: "Tommy F.", barber: "nico",
+      text: "I had a great experience ! And I’m not one to just trust anybody with my hairline lol but I got a tape up from Nico who was great and made me feel like I was back home in NY appreciate it I’ll continue to travel 1 hr and a half because it’s worth it !"
+    },
+    {
+      name: "Jonathan D.", barber: "nico",
+      text: "Awesome place good price and very efficient great barbers here especially Nico he did an awesome job on my hair"
     }
   ]
 };

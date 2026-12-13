@@ -120,7 +120,11 @@ window.FADEU = {
       title: "Barber",
       photo: "assets/img/nico.jpg",
       photoPos: "50% 8%",
-      bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      bioHeading: "💈 Nico | Licensed Professional Barber",
+      bio: [
+        "Originally from the Bronx, NY, Nico started cutting hair at just 16 years old with a vision of changing lives one haircut at a time. With 16 years of professional experience, he specializes in clean fades, versatile styles, and working with all hair types.",
+        "Known for his attention to detail, outgoing personality, and genuine customer service, Nico believes every haircut is an opportunity to build connections and leave someone feeling their best. He's a go-getter who brings passion, confidence, and dedication to every client in his chair. ✂️🔥"
+      ],
       cuts: [],
       bookingUrl: "",
       instagram: ""

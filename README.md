@@ -55,3 +55,9 @@ To replace it, compress a new clip the same way, e.g.:
 
 The still photo `assets/img/shop-interior.jpg` shows while the video loads, and instead of it for
 visitors who have reduced motion or data saving turned on.
+
+## Domain
+
+The site is served at https://fadeubarbershop.com (GitHub Pages custom domain, set by the `CNAME` file).
+DNS is on Cloudflare: four A records and four AAAA records for `fadeubarbershop.com` pointing at GitHub Pages,
+plus a `www` CNAME to `jra9008.github.io`. All are "DNS only" (gray cloud) so GitHub can issue the HTTPS certificate.

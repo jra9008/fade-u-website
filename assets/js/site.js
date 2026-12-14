@@ -424,21 +424,24 @@
   // Emails the request to the shop through Web3Forms.
   function sendEmail(r) {
     sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+    // Sent as a plain form (no custom headers) so browsers don't need an extra permission check first.
+    const fd = new FormData();
+    Object.entries({
+      access_key: shop.emailFormKey,
+      subject: `Appointment request: ${r.name}, ${r.when}`,
+      from_name: "Fade U website",
+      name: r.name,
+      email: r.email,            // replying to the email goes to the client
+      phone: r.phone,
+      when: r.when,
+      barber: r.barber,
+      message: r.body
+    }).forEach(([k, val]) => fd.append(k, val));
+    if (form.botcheck.checked) fd.append("botcheck", "on");
     return fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: shop.emailFormKey,
-        subject: `Appointment request: ${r.name}, ${r.when}`,
-        from_name: "Fade U website",
-        name: r.name,
-        email: r.email,          // replying to the email goes to the client
-        phone: r.phone,
-        when: r.when,
-        barber: r.barber,
-        message: r.body,
-        botcheck: form.botcheck.checked
-      })
+      headers: { Accept: "application/json" },
+      body: fd
     }).then((res) => res.json().catch(() => ({})).then((j) => {
       if (!res.ok || j.success === false) throw new Error(j.message || "Send failed");
     })).then(() => {

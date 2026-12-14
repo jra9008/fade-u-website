@@ -61,3 +61,11 @@ visitors who have reduced motion or data saving turned on.
 The site is served at https://fadeubarbershop.com (GitHub Pages custom domain, set by the `CNAME` file).
 DNS is on Cloudflare: four A records and four AAAA records for `fadeubarbershop.com` pointing at GitHub Pages,
 plus a `www` CNAME to `jra9008.github.io`. All are "DNS only" (gray cloud) so GitHub can issue the HTTPS certificate.
+
+## Booking requests by email
+
+On a computer, "Send request" emails the request to the shop through Web3Forms (free, 250 a month).
+On a phone it opens a text to the shop, with "Email the request instead" as a backup.
+The Web3Forms access key is `shop.emailFormKey` in `assets/js/config.js`; requests go to the inbox it was
+created with. Set it to "" to turn email off (computers then get the QR "finish on your phone" screen).
+If an email fails to send, computers fall back to the QR screen.

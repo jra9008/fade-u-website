@@ -33,7 +33,10 @@ window.FADEU = {
     googleListingUrl: "https://www.google.com/maps/search/?api=1&query=Fade+U+Barber+shop+633+S+Woodland+Blvd+DeLand+FL",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).
     // Leave "" to have "Book next available" send a text to the shop instead.
-    shopBookingUrl: ""
+    shopBookingUrl: "",
+    // Web3Forms access key: booking requests sent by email go to the shop's inbox.
+    // Safe to be public; it can only send messages to that inbox. Leave "" to turn email off.
+    emailFormKey: "dfbb6108-23c8-46a2-90bf-e39e8fedf2a0"
   },
 
   /* ---- Barbers ----

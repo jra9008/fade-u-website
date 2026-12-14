@@ -235,3 +235,8 @@ button.cal-day[aria-pressed="true"] { background: var(--navy); color: #fff; }
   .pole::after { display: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Small text-style button (e.g. "Email the request instead") */
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.linkish:hover { color: var(--red); }
+.btn[disabled] { opacity: .6; cursor: progress; }

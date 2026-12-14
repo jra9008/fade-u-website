@@ -196,13 +196,22 @@
       <p class="cal-picked" id="cal-picked" aria-live="polite"></p>
       <label class="field">Time<select name="time" required></select></label>
       <p class="form-error" id="book-error" role="alert" hidden></p>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="btn-row" style="margin-top:8px">
-        <button class="btn btn-red" type="submit">Send request</button>
+        <button class="btn btn-red" type="submit" id="book-send">Send request</button>
         <button class="btn btn-cream" type="button" data-close>Cancel</button>
       </div>
-      <p class="fine">Sending opens a text to the shop with your request filled in. Just hit send.</p>
+      <p class="fine" id="book-fine"></p>
+      <p class="fine" id="book-alt" hidden><button type="button" class="linkish" id="book-alt-btn"></button></p>
       <p style="margin:10px 0 0;font-size:13px">Rather talk? <a href="${tel}" style="text-decoration:underline">Call ${esc(shop.phoneDisplay)}</a></p>
     </form>
+    <div class="modal-box" id="book-sent" hidden>
+      <h3 class="hd">Request sent ✓</h3>
+      <p id="book-sent-msg"></p>
+      <pre class="req-text" id="book-sent-text"></pre>
+      <p class="fine" style="margin:12px 0 0">Need to change something? <a href="${tel}" style="text-decoration:underline">Call ${esc(shop.phoneDisplay)}</a></p>
+      <button class="btn btn-cream" type="button" data-close style="margin-top:12px">Done</button>
+    </div>
     <div class="modal-box" id="book-done" hidden>
       <h3 class="hd">Finish on your phone</h3>
       <p>Scan this with your phone's camera. It opens a text to the shop with your request already filled in. Just hit send.</p>
@@ -219,6 +228,9 @@
   const form = modal.querySelector("form");
   const errEl = modal.querySelector("#book-error");
   const done = modal.querySelector("#book-done");
+  const sent = modal.querySelector("#book-sent");
+  const sendBtn = modal.querySelector("#book-send");
+  const canEmail = !!shop.emailFormKey;
 
   // Phones and tablets text straight away; computers get the QR screen.
   const isPhone = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
@@ -236,8 +248,11 @@
     return qrLoading;
   }
 
-  function showFinishOnPhone(smsUrl, body) {
+  function showFinishOnPhone(smsUrl, body, note) {
     form.hidden = true;
+    sent.hidden = true;
+    done.querySelector("p").textContent = (note ? note + " " : "") +
+      "Scan this with your phone's camera. It opens a text to the shop with your request already filled in. Just hit send.";
     done.hidden = false;
     done.querySelector("#book-text").textContent = body;
     done.querySelector("#book-sms").href = smsUrl;
@@ -349,6 +364,17 @@
     errEl.hidden = true;
     form.hidden = false;
     done.hidden = true;
+    sent.hidden = true;
+    sendBtn.disabled = false; sendBtn.textContent = "Send request";
+    // Phones text the shop; computers email it. Offer the other way as a backup.
+    const phone = isPhone();
+    modal.querySelector("#book-fine").textContent = phone || !canEmail
+      ? (phone ? "Sending opens a text to the shop with your request filled in. Just hit send." : "")
+      : "Sending emails your request straight to the shop. No email app needed.";
+    const alt = modal.querySelector("#book-alt");
+    alt.hidden = !canEmail;
+    modal.querySelector("#book-alt-btn").textContent = phone ? "No texting? Email the request instead" : "Prefer to text? Send it from your phone instead";
+    modal.querySelector("#book-alt-btn").dataset.mode = phone ? "email" : "qr";
     fillDays();
     modal.classList.add("open");
     form.first.focus();
@@ -365,8 +391,8 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  // Checks the form and builds the request; returns null (and shows why) if something is missing.
+  function buildRequest() {
     const v = (n) => form[n].value.trim();
     const digits = v("phone").replace(/\D/g, "");
     let msg = "";
@@ -374,25 +400,83 @@
     else if (digits.length < 10) msg = "Please enter a phone number the shop can text back.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) msg = "Please enter a valid email.";
     else if (!form.day.value || !form.time.value) msg = "Please pick a day and time.";
-    if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; return null; }
     errEl.hidden = true;
 
     const when = `${fmtDay(selectedDate())} at ${fmtTime(Number(form.time.value))}`;
+    const barber = preferred ? window.FADEU.util.fullName(preferred) : "Next available";
     const body = [
       "FADE U APPOINTMENT REQUEST",
       `Name: ${v("first")} ${v("last")}`,
       `Phone: ${v("phone")}`,
       `Email: ${v("email")}`,
       `When: ${when}`,
-      `Barber: ${preferred ? window.FADEU.util.fullName(preferred) : "Next available"}`,
+      `Barber: ${barber}`,
       "(sent from the Fade U website)"
     ].join("\n");
-    const smsUrl = "sms:" + shop.phone + "?&body=" + encodeURIComponent(body);
+    return {
+      body, when, barber,
+      name: `${v("first")} ${v("last")}`, phone: v("phone"), email: v("email"),
+      smsUrl: "sms:" + shop.phone + "?&body=" + encodeURIComponent(body)
+    };
+  }
+
+  // Emails the request to the shop through Web3Forms.
+  function sendEmail(r) {
+    sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: shop.emailFormKey,
+        subject: `Appointment request: ${r.name}, ${r.when}`,
+        from_name: "Fade U website",
+        name: r.name,
+        email: r.email,          // replying to the email goes to the client
+        phone: r.phone,
+        when: r.when,
+        barber: r.barber,
+        message: r.body,
+        botcheck: form.botcheck.checked
+      })
+    }).then((res) => res.json().catch(() => ({})).then((j) => {
+      if (!res.ok || j.success === false) throw new Error(j.message || "Send failed");
+    })).then(() => {
+      form.hidden = true; done.hidden = true; sent.hidden = false;
+      sent.querySelector("#book-sent-msg").textContent =
+        `Thanks, ${form.first.value.trim()}! The shop got your request and will text you at ${r.phone} to confirm.`;
+      sent.querySelector("#book-sent-text").textContent = r.body;
+      sent.querySelector("[data-close]").focus();
+    }).catch(() => {
+      sendBtn.disabled = false; sendBtn.textContent = "Send request";
+      if (isPhone()) {
+        errEl.textContent = "Couldn't send the email. Tap Send request to text it instead, or call the shop.";
+        errEl.hidden = false;
+      } else {
+        showFinishOnPhone(r.smsUrl, r.body, "We couldn't send that by email.");
+      }
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const r = buildRequest();
+    if (!r) return;
     if (isPhone()) {
-      window.location.href = smsUrl;
+      window.location.href = r.smsUrl;
       closeModal();
+    } else if (canEmail) {
+      sendEmail(r);
     } else {
-      showFinishOnPhone(smsUrl, body);
+      showFinishOnPhone(r.smsUrl, r.body);
     }
+  });
+
+  // The backup option under the Send button.
+  modal.querySelector("#book-alt-btn").addEventListener("click", (e) => {
+    const r = buildRequest();
+    if (!r) return;
+    if (e.currentTarget.dataset.mode === "email") sendEmail(r);
+    else showFinishOnPhone(r.smsUrl, r.body);
   });
 })();

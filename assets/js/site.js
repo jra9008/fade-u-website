@@ -52,7 +52,7 @@
       header.innerHTML = `
         <div class="slim">
           <a class="btn btn-white" href="index.html">← All barbers</a>
-          <a href="index.html" aria-label="Fade U home"><img src="assets/img/logo-cutout.png" alt="Fade U Barbershop"></a>
+          <a href="index.html" aria-label="Fade U home"><img src="assets/img/logo-bright.png" alt="Fade U Barbershop"></a>
         </div>
         <div class="pole" aria-hidden="true"></div>`;
     } else {
@@ -60,7 +60,7 @@
       header.innerHTML = `
         <div class="hero">
           ${heroVideoHTML()}
-          <a href="index.html" aria-label="Fade U home"><img class="hero-logo" src="assets/img/logo-cutout.png" alt="Fade U Barbershop"></a>
+          <a href="index.html" aria-label="Fade U home"><img class="hero-logo" src="assets/img/logo-bright.png" alt="Fade U Barbershop"></a>
           <p class="hero-tag">${esc(shop.tagline)}</p>
           <div class="btn-row">
             ${nextAvailableButton("btn-red")}

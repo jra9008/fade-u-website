@@ -11,12 +11,23 @@ Plain HTML/CSS/JS. No build step, no framework. Works on any static host
 | `about.html` | Shop story, barber links, hours |
 | `gallery.html` | Cut photos + Instagram call-out |
 | `reviews.html` | Reviews, Google review link, live map, directions |
+| `events.html` | Events: upcoming first, past ones in a tap-to-open "Past events" list |
 
 ## Editing
 - **Shop info, hours, barbers, booking links:** `assets/js/config.js` — change it once, every page updates.
 - **Colors/fonts/layout:** `assets/css/style.css` (colors are at the top).
 - **Photos:** drop files in `assets/img/` and point to them in `config.js` (barbers) or `gallery.html` (cuts).
 - Anything in `[BRACKETS]` is placeholder copy waiting for real content.
+
+## Events
+Events live in the `events` list in `assets/js/config.js` (instructions are in the comment above it).
+- Upcoming events show soonest first; once an event's end time (or its day, with no end time) passes,
+  it moves to "Past events" automatically. With nothing upcoming, the page shows a "check back soon" note.
+- The next upcoming event also shows as a red "Upcoming event" banner in the home page header.
+- Each card has "Add to calendar": a Google Calendar link and an `.ics` download (iPhone, Outlook).
+  Times are shop time (Eastern). With no end time, calendars get a 2-hour slot.
+- Flyers go in `assets/img/events/` (plus a small `-thumb` copy for the home banner). Use a new file name
+  when changing a flyer.
 
 ## Booking
 - Barbers with a `bookingUrl` in `config.js` (Booksy, etc.): their "Book with…"

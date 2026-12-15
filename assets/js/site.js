@@ -45,6 +45,136 @@
     }
   };
 
+  /* ---------- Events ----------
+     Event times are shop time (Eastern). An event counts as past once its
+     end time (or, with no end time, the end of its day) has gone by. */
+  const SHOP_TZ = "America/New_York";
+  // Milliseconds since 1970 for a shop-time date + "HH:MM".
+  function shopTime(date, time) {
+    const [y, mo, d] = date.split("-").map(Number);
+    const [h, mi] = (time || "00:00").split(":").map(Number);
+    const wall = Date.UTC(y, mo - 1, d, h, mi);
+    const offset = (t) => {
+      const p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: SHOP_TZ, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })
+        .formatToParts(new Date(t)).forEach((x) => { p[x.type] = x.value; });
+      return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - t;
+    };
+    let t = wall - offset(wall);
+    t = wall - offset(t);
+    return t;
+  }
+  const evStart = (ev) => shopTime(ev.date, ev.start || "00:00");
+  // No end time: calendars get 2 hours; the event stays "upcoming" until the day is over.
+  const evCalEnd = (ev) => ev.end ? shopTime(ev.date, ev.end) : evStart(ev) + (ev.start ? 2 : 24) * 3600e3;
+  const evOver = (ev) => ev.end ? shopTime(ev.date, ev.end) : shopTime(ev.date, "23:59") + 60e3;
+  const clock = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+  const evDateObj = (ev) => { const [y, m, d] = ev.date.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
+  const evDay = (ev, opts) => evDateObj(ev).toLocaleDateString("en-US", Object.assign({ timeZone: "UTC" }, opts));
+  const evTimeText = (ev) => !ev.start ? "" : ev.end ? `${clock(ev.start)} – ${clock(ev.end)}` : `Starts ${clock(ev.start)}`;
+  const evPlace = (ev) => ev.place || ev.address ? { name: ev.place || "", addr: ev.address || "" } : { name: shop.name, addr: shop.address + ", " + shop.city };
+  const evMapUrl = (ev) => { const p = evPlace(ev); return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.addr].filter(Boolean).join(", ")); };
+  const allEvents = () => (window.FADEU.events || []).filter((e) => e && e.date && /^\d{4}-\d\d-\d\d$/.test(e.date));
+  const upcomingEvents = () => allEvents().filter((e) => evOver(e) > Date.now()).sort((a, b) => evStart(a) - evStart(b));
+  const pastEvents = () => allEvents().filter((e) => evOver(e) <= Date.now()).sort((a, b) => evStart(b) - evStart(a));
+
+  const calStamp = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  function evDetails(ev) {
+    const lines = [ev.blurb || ""];
+    if (ev.signupUrl) lines.push("Sign up: " + ev.signupUrl);
+    lines.push("More: https://fadeubarbershop.com/events.html#" + ev.id);
+    return lines.filter(Boolean).join("\n\n");
+  }
+  function evLocationText(ev) { const p = evPlace(ev); return [p.name, p.addr].filter(Boolean).join(", "); }
+  function googleCalUrl(ev) {
+    const q = new URLSearchParams({ action: "TEMPLATE", text: ev.title, dates: calStamp(evStart(ev)) + "/" + calStamp(evCalEnd(ev)), details: evDetails(ev), location: evLocationText(ev) });
+    return "https://calendar.google.com/calendar/render?" + q.toString();
+  }
+  function icsText(ev) {
+    const e = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fade U Barbershop//Events//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT", "UID:" + ev.id + "@fadeubarbershop.com", "DTSTAMP:" + calStamp(Date.now()),
+      "DTSTART:" + calStamp(evStart(ev)), "DTEND:" + calStamp(evCalEnd(ev)),
+      "SUMMARY:" + e(ev.title), "DESCRIPTION:" + e(evDetails(ev)), "LOCATION:" + e(evLocationText(ev)),
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  }
+
+  // One event card for the Events page.
+  function eventCardHTML(ev, past) {
+    const p = evPlace(ev);
+    const time = evTimeText(ev);
+    const media = ev.flyer
+      ? `<button type="button" class="ev-flyer zoom" data-zoom="${esc(ev.flyer)}" data-alt="${esc(ev.flyerAlt || ev.title + " flyer")}" aria-label="View flyer larger: ${esc(ev.title)}"><img src="${esc(ev.flyer)}" alt="${esc(ev.flyerAlt || ev.title + " flyer")}" loading="lazy"><span class="tile-cap">Tap to enlarge</span></button>`
+      : (ev.photos && ev.photos.length ? `<div class="ev-photos">${ev.photos.map((src) => `<button type="button" class="tile tile-wide zoom" data-zoom="${esc(src)}" data-alt="${esc(ev.title)}" aria-label="View photo larger: ${esc(ev.title)}"><img src="${esc(src)}" alt="${esc(ev.title)}" loading="lazy"></button>`).join("")}</div>` : "");
+    const partners = (ev.partners || []).filter((x) => x && x.name).map((x) =>
+      `<li><span>${esc(x.label || "With")}</span> ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : `<strong>${esc(x.name)}</strong>`}</li>`).join("");
+    const actions = past ? "" : `
+      <div class="ev-actions">
+        ${ev.signupUrl ? `<a class="btn btn-red" href="${esc(ev.signupUrl)}" target="_blank" rel="noopener">${esc(ev.signupLabel || "Sign up")}</a>` : ""}
+        <details class="ev-cal">
+          <summary class="btn btn-navy">Add to calendar</summary>
+          <div class="ev-cal-menu">
+            <a class="btn btn-ghost" href="${esc(googleCalUrl(ev))}" target="_blank" rel="noopener">Google Calendar</a>
+            <button type="button" class="btn btn-ghost" data-ics="${esc(ev.id)}">iPhone / Outlook (.ics)</button>
+          </div>
+        </details>
+        ${ev.moreUrl ? `<a class="btn btn-ghost" href="${esc(ev.moreUrl)}" target="_blank" rel="noopener">More info</a>` : ""}
+      </div>
+      ${!ev.signupUrl && ev.signupNote ? `<p class="ev-note">${esc(ev.signupNote)}</p>` : ""}`;
+    return `<article class="ev-card${past ? " ev-past" : ""}${media ? "" : " ev-nomedia"}" id="${esc(ev.id)}">
+      ${media}
+      <div class="ev-body">
+        <div class="ev-top">
+          <div class="ev-badge" aria-hidden="true"><span class="m">${esc(evDay(ev, { month: "short" }))}</span><span class="d">${esc(evDay(ev, { day: "numeric" }))}</span><span class="w">${esc(evDay(ev, { weekday: "short" }))}</span></div>
+          <div>
+            <div class="ev-tags">${(ev.tags || []).map((t) => `<span class="ev-tag ev-tag-${esc(String(t).toLowerCase().replace(/[^a-z]/g, ""))}">${esc(t)}</span>`).join("")}</div>
+            <h2 class="hd ev-title">${esc(ev.title)}</h2>
+          </div>
+        </div>
+        <ul class="ev-facts">
+          <li><span class="ic" aria-hidden="true">📅</span>${esc(evDay(ev, { weekday: "long", month: "long", day: "numeric", year: "numeric" }))}</li>
+          ${time ? `<li><span class="ic" aria-hidden="true">🕐</span>${esc(time)}</li>` : ""}
+          <li><span class="ic" aria-hidden="true">📍</span><a href="${esc(evMapUrl(ev))}" target="_blank" rel="noopener">${esc([p.name, p.addr].filter(Boolean).join(", "))}</a></li>
+        </ul>
+        ${ev.blurb ? `<p class="ev-blurb">${esc(ev.blurb)}</p>` : ""}
+        ${partners ? `<ul class="ev-partners">${partners}</ul>` : ""}
+        ${actions}
+      </div>
+    </article>`;
+  }
+
+  // Small "Upcoming event" banner for the top of the home page.
+  function nextEventHTML() {
+    const ev = upcomingEvents()[0];
+    if (!ev) return "";
+    const img = ev.thumb || ev.flyer;
+    const time = ev.start ? " · " + clock(ev.start) : "";
+    return `<a class="next-event" href="events.html#${esc(ev.id)}">
+      ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}
+      <span class="ne-text">
+        <span class="ne-eyebrow">Upcoming event</span>
+        <span class="ne-title">${esc(ev.title)}</span>
+        <span class="ne-when">${esc(evDay(ev, { weekday: "short", month: "short", day: "numeric" }))}${esc(time)}${evPlace(ev).name ? " · " + esc(evPlace(ev).name) : ""}</span>
+        <span class="ne-cta">See details →</span>
+      </span>
+    </a>`;
+  }
+
+  // ".ics" calendar file download (iPhone, Outlook, Apple Calendar).
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ics]");
+    if (!b) return;
+    const ev = allEvents().find((x) => x.id === b.dataset.ics);
+    if (!ev) return;
+    const url = URL.createObjectURL(new Blob([icsText(ev)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = ev.id + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+
+  Object.assign(window.FADEU.util, { upcomingEvents, pastEvents, eventCardHTML, nextEventHTML });
+
   /* ---------- Header ---------- */
   const header = document.getElementById("site-header");
   if (header) {
@@ -56,7 +186,7 @@
         </div>
         <div class="pole" aria-hidden="true"></div>`;
     } else {
-      const tabs = [["home", "index.html", "Home"], ["about", "about.html", "About"], ["gallery", "gallery.html", "Gallery"], ["reviews", "reviews.html", "Reviews & Location"]];
+      const tabs = [["home", "index.html", "Home"], ["about", "about.html", "About"], ["gallery", "gallery.html", "Gallery"], ["events", "events.html", "Events"], ["reviews", "reviews.html", "Reviews & Location"]];
       header.innerHTML = `
         <div class="hero">
           ${heroVideoHTML()}
@@ -70,6 +200,7 @@
             ${shop.googleRating ? `<a class="hero-rating" href="reviews.html"><span aria-hidden="true">★</span> ${esc(shop.googleRating)} on Google · ${esc(shop.googleReviewCount)} reviews</a><br>` : ""}
             <a href="${mapsUrl}" target="_blank" rel="noopener">${esc(shop.address)}, ${esc(shop.city)}</a><br>${esc(hoursLine)}
           </div>
+          ${page === "home" ? nextEventHTML() : ""}
         </div>
         <div class="pole" aria-hidden="true"></div>
         <nav class="tabs" aria-label="Main">
@@ -108,7 +239,7 @@
     footer.className = "site-footer";
     footer.innerHTML = `
       <nav aria-label="Footer">
-        <a href="index.html">Barbers</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews &amp; Location</a>
+        <a href="index.html">Barbers</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="reviews.html">Reviews &amp; Location</a>
       </nav>
       <a href="${mapsUrl}" target="_blank" rel="noopener">${esc(shop.address)} · ${esc(shop.city)}</a> ·
       <a href="${tel}">${esc(shop.phoneDisplay)}</a> ·

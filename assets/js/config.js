@@ -39,6 +39,71 @@ window.FADEU = {
     emailFormKey: "dfbb6108-23c8-46a2-90bf-e39e8fedf2a0"
   },
 
+  /* ---- Events ----
+     Shown on the Events page (events.html), soonest first. The next one
+     coming up also shows on the home page. Once an event's day is over it
+     moves to "Past events" by itself, so there's nothing to delete.
+
+     To add an event, copy one { ... } block below, paste it into the list
+     (mind the comma between blocks) and change the details:
+       id:        short name with dashes, no spaces (used in links)
+       title:     event name
+       tags:      any of "Giveback", "Giveaway", "Holiday", "Partner", "Sponsor"
+       date:      "YYYY-MM-DD"
+       start/end: 24-hour time, e.g. "13:00" = 1 PM. Leave end "" if unknown.
+       place:     where it is. Leave place and address "" to use the shop.
+       address:   street/city for the map link
+       blurb:     a sentence or two about it
+       flyer:     image in assets/img/events/ ("" for none). Use a new file
+                  name when you change a flyer, so phones don't show the old one.
+       thumb:     small copy of the flyer for the home page ("" = use flyer)
+       photos:    photos from the day, for past events, e.g. ["assets/img/x.jpg"]
+       partners:  who's teaming up: [{ label: "Sponsored by", name: "…", url: "" }]
+       signupUrl: sign-up / RSVP link ("" for none); signupLabel = button text
+       signupNote: shown when there's no link yet (e.g. "Sign-up link coming soon")
+       moreUrl:   optional link for more info
+  */
+  events: [
+    {
+      id: "kids-free-haircuts-2026",
+      title: "Kids Free Haircuts",
+      tags: ["Giveback", "Holiday"],
+      date: "2026-12-21",
+      start: "13:00",
+      end: "",
+      place: "Chisholm Center",
+      address: "DeLand, FL",
+      blurb: "Fade U is giving back to our community this holiday season! Free haircuts for the first 20 kids who sign up, plus good vibes, music and kids playing. Limited to 20 haircuts, so sign up early. Let's come together and spread the holiday cheer!",
+      flyer: "assets/img/events/kids-free-haircuts-2026.jpg",
+      thumb: "assets/img/events/kids-free-haircuts-2026-thumb.jpg",
+      flyerAlt: "Kids Free Haircuts flyer: first 20 kids, December 21st, Chisholm Center, DeLand, FL",
+      partners: [
+        { label: "Sponsored by", name: "Stronger Together Collective (STC)", url: "" },
+        { label: "Hosted at", name: "Chisholm Center", url: "" }
+      ],
+      signupUrl: "",
+      signupLabel: "Sign up your child",
+      signupNote: "Sign-up link coming soon. You can also scan the QR code on the flyer.",
+      moreUrl: ""
+    }
+    /* Grand opening (past event) — waiting on the date. Fill in the date,
+       then remove the slashes-and-stars around it and add a comma after the
+       block above.
+    {
+      id: "grand-opening",
+      title: "Fade U Grand Opening",
+      tags: ["Celebration"],
+      date: "YYYY-MM-DD",
+      start: "", end: "",
+      place: "", address: "",
+      blurb: "",
+      flyer: "",
+      photos: ["assets/img/grand-opening-1.jpg", "assets/img/grand-opening-2.jpg"],
+      partners: []
+    }
+    */
+  ],
+
   /* ---- Barbers ----
      id:         used in the profile link (profile.html?id=bryan)
      alias:      optional business name, shown as "Jesse (JayArUhCutz)"

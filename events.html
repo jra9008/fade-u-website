@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events · Fade U Barbershop</title>
+<meta name="description" content="Givebacks, giveaways, holiday events and community events from Fade U Barbershop in DeLand, FL.">
+<meta property="og:title" content="Events · Fade U Barbershop">
+<meta property="og:description" content="Givebacks, giveaways and community events from Fade U Barbershop in DeLand, FL.">
+<meta property="og:image" content="https://fadeubarbershop.com/assets/img/events/kids-free-haircuts-2026.jpg">
+<meta property="og:url" content="https://fadeubarbershop.com/events.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon-bright.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+</head>
+<body data-page="events">
+<header id="site-header"></header>
+
+<main>
+  <div class="wrap pane">
+    <h1 class="hd h-page">Events</h1>
+    <p class="lede">Givebacks, giveaways and good times with the Fade U family</p>
+
+    <!-- Events come from the "events" list in assets/js/config.js -->
+    <div class="ev-list" id="ev-upcoming"></div>
+
+    <details class="ev-past-wrap" id="ev-past-wrap" hidden>
+      <summary class="btn btn-ghost" id="ev-past-sum">Past events</summary>
+      <div class="ev-list" id="ev-past"></div>
+    </details>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<!-- Loads site scripts fresh on every visit so updates show up right away -->
+<script>(function(){var t=Date.now();["config", "site"].forEach(function(n){document.write('<script src="assets/js/'+n+'.js?t='+t+'"><\/script>')})})();</script>
+<script>
+  (function () {
+    const { util } = window.FADEU;
+    const up = util.upcomingEvents(), past = util.pastEvents();
+    document.getElementById("ev-upcoming").innerHTML = up.length
+      ? up.map((e) => util.eventCardHTML(e, false)).join("")
+      : `<div class="callout ev-empty">
+           <h2 class="hd" style="font-size:34px;margin:0 0 8px">Nothing on the calendar right now</h2>
+           <p>We're always cooking up something for the community. Check back soon, or follow us on Instagram for the latest.</p>
+           <a class="btn btn-red" href="https://instagram.com/${util.esc(window.FADEU.shop.instagram)}" target="_blank" rel="noopener">Follow @${util.esc(window.FADEU.shop.instagram)}</a>
+         </div>`;
+    if (past.length) {
+      const wrap = document.getElementById("ev-past-wrap");
+      wrap.hidden = false;
+      document.getElementById("ev-past-sum").textContent = `Past events (${past.length})`;
+      document.getElementById("ev-past").innerHTML = past.map((e) => util.eventCardHTML(e, true)).join("");
+      // Open the past list when a link points at a past event
+      if (location.hash && past.some((e) => "#" + e.id === location.hash)) wrap.open = true;
+    }
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
+  })();
+</script>
+</body>
+</html>

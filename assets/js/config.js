@@ -86,23 +86,21 @@ window.FADEU = {
       signupLabel: "Sign up your child",
       signupNote: "Sign-up link coming soon. You can also scan the QR code on the flyer.",
       moreUrl: ""
-    }
-    /* Grand opening (past event) — waiting on the date. Fill in the date,
-       then remove the slashes-and-stars around it and add a comma after the
-       block above.
+    },
     {
       id: "grand-opening",
       title: "Fade U Grand Opening",
-      tags: ["Celebration"],
-      date: "YYYY-MM-DD",
-      start: "", end: "",
-      place: "", address: "",
-      blurb: "",
+      tags: ["Grand Opening"],
+      date: "2026-11-15",
+      start: "14:00",
+      end: "",
+      place: "",          // "" = the shop
+      address: "",
+      blurb: "Fade U Barbershop officially opened its doors! Thank you to everyone who came out to celebrate with us.",
       flyer: "",
       photos: ["assets/img/grand-opening-1.jpg", "assets/img/grand-opening-2.jpg"],
       partners: []
     }
-    */
   ],
 
   /* ---- Barbers ----

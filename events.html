@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body data-page="events">
 <header id="site-header"></header>
@@ -27,10 +27,10 @@
     <!-- Events come from the "events" list in assets/js/config.js -->
     <div class="ev-list" id="ev-upcoming"></div>
 
-    <details class="ev-past-wrap" id="ev-past-wrap" hidden>
-      <summary class="btn btn-ghost" id="ev-past-sum">Past events</summary>
+    <section class="ev-past-wrap" id="ev-past-wrap" hidden>
+      <h2 class="hd h-sub">Past events</h2>
       <div class="ev-list" id="ev-past"></div>
-    </details>
+    </section>
   </div>
 </main>
 
@@ -52,10 +52,7 @@
     if (past.length) {
       const wrap = document.getElementById("ev-past-wrap");
       wrap.hidden = false;
-      document.getElementById("ev-past-sum").textContent = `Past events (${past.length})`;
       document.getElementById("ev-past").innerHTML = past.map((e) => util.eventCardHTML(e, true)).join("");
-      // Open the past list when a link points at a past event
-      if (location.hash && past.some((e) => "#" + e.id === location.hash)) wrap.open = true;
     }
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
   })();

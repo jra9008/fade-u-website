@@ -282,12 +282,12 @@ button.cal-day[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .ev-cal-menu { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .ev-cal-menu .btn { min-height: 44px; font-size: 14px; }
 .ev-note { margin: 0; font-size: 14px; font-weight: 600; color: var(--red); }
+/* Past events: grayed out, color comes back on hover/tap */
+.ev-past { background: #F1EFEA; filter: grayscale(.85); opacity: .72; transition: filter .3s, opacity .3s, transform .3s, box-shadow .3s; }
+.ev-past:hover, .ev-past:focus-within { filter: none; opacity: 1; }
 .ev-past .ev-badge { background: var(--ink-muted); }
-.ev-past-wrap { margin-top: 36px; }
-.ev-past-wrap > summary { list-style: none; margin-bottom: 18px; }
-.ev-past-wrap > summary::-webkit-details-marker { display: none; }
-.ev-past-wrap > summary::after { content: "▾"; margin-left: 8px; font-size: 12px; }
-.ev-past-wrap[open] > summary::after { content: "▴"; }
+.ev-past-wrap { margin-top: 44px; padding-top: 8px; border-top: 2px solid var(--line); }
+.ev-past-wrap .h-sub { margin: 28px 0 18px; color: var(--ink-muted); }
 .ev-empty { text-align: center; }
 
 /* Home page "Upcoming event" banner, inside the header */
@@ -302,3 +302,4 @@ button.cal-day[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .ne-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; }
 .ne-when { font-size: 14px; font-weight: 600; }
 .ne-cta { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; margin-top: 2px; }
+@media (max-width: 760px) { .ev-photos { grid-template-columns: 1fr 1fr; } }

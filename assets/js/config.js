@@ -81,7 +81,8 @@ window.FADEU = {
         { label: "Sponsored by", name: "Stronger Together Collective (STC)", url: "" },
         { label: "Hosted at", name: "Chisholm Center", url: "" }
       ],
-      signupUrl: "",
+      // Short link fadeubarbershop.com/signup also points here (signup/index.html)
+      signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeO5QfHq7i-Kbf3Vdzef1XZlepiQxZ74a3QaXSFbKAefXSyKA/viewform",
       signupLabel: "Sign up your child",
       signupNote: "Sign-up link coming soon. You can also scan the QR code on the flyer.",
       moreUrl: ""

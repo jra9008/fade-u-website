@@ -26,6 +26,8 @@ Events live in the `events` list in `assets/js/config.js` (instructions are in t
 - The next upcoming event also shows as a red "Upcoming event" banner in the home page header.
 - Each card has "Add to calendar": a Google Calendar link and an `.ics` download (iPhone, Outlook).
   Times are shop time (Eastern). With no end time, calendars get a 2-hour slot.
+- Short sign-up link: https://fadeubarbershop.com/signup redirects to the current sign-up form.
+  Change the form link in `signup/index.html` (three places) when there's a new event.
 - Flyers go in `assets/img/events/` (plus a small `-thumb` copy for the home banner). Use a new file name
   when changing a flyer.
 

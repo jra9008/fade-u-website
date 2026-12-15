@@ -29,7 +29,7 @@ window.FADEU = {
     googleReviewUrl: "https://g.page/r/CQ5ttd-tMU1YEBM/review",
     // Google rating shown on the site. Update when the count changes.
     googleRating: "5.0",
-    googleReviewCount: 45,
+    googleReviewCount: 46,
     googleListingUrl: "https://www.google.com/maps/search/?api=1&query=Fade+U+Barber+shop+633+S+Woodland+Blvd+DeLand+FL",
     // Link to an online booking page for the whole shop (Booksy, Square, etc.).
     // Leave "" to have "Book next available" send a text to the shop instead.
@@ -203,6 +203,10 @@ window.FADEU = {
      Reviews tagged with a barber also appear on that barber's profile.
      Use first name + last initial only. Newest first. */
   reviews: [
+    {
+      name: "Rob J.", barber: "jesse",
+      text: "Jesse is super friendly, professional and gives a great haircut. Followed him from his previous job to this new location which is clean, friendly and I will continue to get my haircuts from him."
+    },
     {
       name: "Jomar B.", barber: "neko",
       text: "10/10 Neko cut ma shi fire finna get hella huzz w this 😂😂😂😂"

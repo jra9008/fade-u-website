@@ -192,7 +192,9 @@ window.FADEU = {
         "Originally from the Bronx, NY, Nico started cutting hair at just 16 years old with a vision of changing lives one haircut at a time. With 16 years of professional experience, he specializes in clean fades, versatile styles, and working with all hair types.",
         "Known for his attention to detail, outgoing personality, and genuine customer service, Nico believes every haircut is an opportunity to build connections and leave someone feeling their best. He's a go-getter who brings passion, confidence, and dedication to every client in his chair. ✂️🔥"
       ],
-      cuts: [],
+      cuts: [
+        { src: "assets/img/cuts/nico-1.jpg", alt: "Drop fade with a textured top and a full beard", pos: "50% 45%" }
+      ],
       bookingUrl: "",
       instagram: ""
     }

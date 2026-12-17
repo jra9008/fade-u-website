@@ -177,7 +177,11 @@ window.FADEU = {
       title: "Barber",
       photo: "assets/img/neko.jpg",
       photoPos: "50% 0%",
-      bio: "[1–2 sentence bio: style, years behind the chair, what clients come for.]",
+      bio: [
+        "Born and raised in Orlando, Florida, I am a dedicated Master Barber and Natural Hair Specialist with a passion for creativity, precision, quality, and consistency.",
+        "I take pride in my versatility, working with all hair textures and serving clients of all ages. My commitment extends beyond providing exceptional services — it’s about building genuine relationships, creating memorable experiences, and helping every client look and feel their best.",
+        "“Making money doing what I love, connecting with people I enjoy, creating a meaningful impact, and becoming the best version of myself.”"
+      ],
       bookingUrl: "",
       instagram: ""
     },

@@ -174,7 +174,7 @@ window.FADEU = {
       name: "Neko J",
       alias: "NekoJ.BTC",
       first: "Neko",
-      title: "Barber",
+      title: "Barber/Stylist",
       photo: "assets/img/neko.jpg",
       photoPos: "50% 0%",
       bio: [

@@ -182,6 +182,13 @@ window.FADEU = {
         "I take pride in my versatility, working with all hair textures and serving clients of all ages. My commitment extends beyond providing exceptional services — it’s about building genuine relationships, creating memorable experiences, and helping every client look and feel their best.",
         "“Making money doing what I love, connecting with people I enjoy, creating a meaningful impact, and becoming the best version of myself.”"
       ],
+      cuts: [
+        { src: "assets/img/cuts/neko-1.jpg", alt: "Low taper with a sharp, squared-off line-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/neko-2.jpg", alt: "Skin fade with a crisp line-up and squared temple", pos: "50% 35%" },
+        { src: "assets/img/cuts/neko-3.jpg", alt: "Low taper with a clean line-up", pos: "50% 28%" },
+        { src: "assets/img/cuts/neko-4.jpg", alt: "Temple taper with a sharp line-up", pos: "50% 40%" },
+        { src: "assets/img/cuts/neko-5.jpg", alt: "Clean neckline, back view", pos: "50% 25%" }
+      ],
       bookingUrl: "",
       instagram: ""
     },

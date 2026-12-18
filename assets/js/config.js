@@ -205,7 +205,8 @@ window.FADEU = {
         "Known for his attention to detail, outgoing personality, and genuine customer service, Nic believes every haircut is an opportunity to build connections and leave someone feeling their best. He's a go-getter who brings passion, confidence, and dedication to every client in his chair. ✂️🔥"
       ],
       cuts: [
-        { src: "assets/img/cuts/nico-1.jpg", alt: "Drop fade with a textured top and a full beard", pos: "50% 45%" }
+        { src: "assets/img/cuts/nico-1.jpg", alt: "Drop fade with a textured top and a full beard", pos: "50% 45%" },
+        { src: "assets/img/cuts/nico-2.jpg", alt: "Low taper with a textured top", pos: "50% 40%" }
       ],
       bookingUrl: "",
       instagram: ""
